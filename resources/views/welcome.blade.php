@@ -6,6 +6,7 @@
         <x-article.article-card :article="$article" />
 
     @endforeach
+@endsection
 
     <h1>Salut la team</h1>
 
