@@ -16,7 +16,7 @@
                 </li>
                 <li>
                     <x-bouton onclick="window.location='{{ route('contact') }}'">
-                        Article
+                        Articles
                     </x-bouton>
                 </li>
                 <li>
@@ -44,7 +44,7 @@
                     class="logout-btn"
                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                 >
-                    Logout
+                    Déconnexion
                 </x-bouton>
 
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
@@ -141,6 +141,7 @@
     border: 1px solid var(--white);
     font-size: 0.9rem;
     font-weight: 500;
+    color: white;
 } 
 
 /* ICON BUTTON */
