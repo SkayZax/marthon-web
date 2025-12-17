@@ -2,33 +2,91 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Conclusion;
+use App\Models\Rythme;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth')->only(['create', 'store']);
+    }
+
+
     public function index()
     {
-
-        $articles = Article::with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
+        $articles = Article::query()
+            ->with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
             ->where('en_ligne', true)
             ->latest()
             ->get();
+
         return view('welcome', [
-            'articles' => $articles
+            'articles' => $articles,
         ]);
     }
 
+    /**
+     * Affiche le formulaire de création d'un article.
+     */
+    public function create()
+    {
+        return view('articles.create', [
+            'rythmes' => Rythme::query()->orderBy('texte')->get(),
+            'accessibilites' => Accessibilite::query()->orderBy('texte')->get(),
+            'conclusions' => Conclusion::query()->orderBy('texte')->get(),
+        ]);
+    }
+
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'titre' => ['required', 'string', 'max:255'],
+            'resume' => ['required', 'string'],
+            'texte' => ['required', 'string'],
+            'image' => ['required', 'string', 'max:255'],
+            'media' => ['required', 'string', 'max:255'],
+            'en_ligne' => ['nullable', 'boolean'],
+
+            'rythme_id' => ['required', 'integer', 'exists:rythmes,id'],
+            'accessibilite_id' => ['required', 'integer', 'exists:accessibilites,id'],
+            'conclusion_id' => ['required', 'integer', 'exists:conclusions,id'],
+        ]);
+
+        $article = Article::create([
+            'titre' => $validated['titre'],
+            'resume' => $validated['resume'],
+            'texte' => $validated['texte'],
+            'image' => $validated['image'],
+            'media' => $validated['media'],
+            'en_ligne' => (bool) ($validated['en_ligne'] ?? false),
+
+            'nb_vues' => 0,
+            'user_id' => $request->user()->id,
+            'rythme_id' => $validated['rythme_id'],
+            'accessibilite_id' => $validated['accessibilite_id'],
+            'conclusion_id' => $validated['conclusion_id'],
+        ]);
+
+        return redirect()->route('articles.show', $article->id);
+    }
+
+
     public function show(int $id)
     {
-        $article = Article::with([
-            'editeur',
-            'rythme',
-            'accessibilite',
-            'conclusion',
-            'avis.user',
-            'likes',
-        ])
+        $article = Article::query()
+            ->with([
+                'editeur',
+                'rythme',
+                'accessibilite',
+                'conclusion',
+                'avis.user',
+                'likes',
+            ])
             ->where('en_ligne', true)
             ->findOrFail($id);
 

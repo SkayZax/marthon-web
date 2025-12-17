@@ -9,7 +9,16 @@ use App\Http\Controllers\ArticleController;
 // PAGES ARTICLES
 // --------------
 
+Route::get('/articles/create', [ArticleController::class, 'create'])
+    ->middleware('auth')
+    ->name('articles.create');
+
+Route::post('/articles', [ArticleController::class, 'store'])
+    ->middleware('auth')
+    ->name('articles.store');
+
 Route::get('/articles/{id}', [ArticleController::class, 'show'])
+    ->whereNumber('id')
     ->name("articles.show");
 
 
@@ -24,8 +33,6 @@ Route::get('/login', function () {
 Route::get('/register', function () {
     return view('auth.register');
 })->name("register");
-
-
 
 
 // -----------------
