@@ -16,6 +16,11 @@
                 </li>
                 <li>
                     <x-bouton onclick="window.location='{{ route('contact') }}'">
+                        Article
+                    </x-bouton>
+                </li>
+                <li>
+                    <x-bouton onclick="window.location='{{ route('contact') }}'">
                         Contact
                     </x-bouton>
                 </li>
