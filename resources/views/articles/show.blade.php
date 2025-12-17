@@ -68,7 +68,7 @@
         @endif
 
         <p>
-            <a href="{{ route('accueil') }}">Retour à la liste</a>
+            <a href="{{ route('accueil') }}">Retour à l'accueil</a>
         </p>
     </article>
 @endsection
