@@ -3,7 +3,7 @@
 
         {{-- Logo --}}
         <div class="logo">
-            <img src="{{ asset('images/LARSEN_LOGO.png') }}" alt="Logo">
+            <img src="{{ asset('images/LOGO_BLANC.png') }}" alt="Logo">
         </div>
 
         {{-- Navigation centrale --}}
