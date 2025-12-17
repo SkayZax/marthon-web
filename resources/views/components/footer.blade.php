@@ -75,8 +75,8 @@
 
 <style>
     .site-footer {
-    background-color: #ffffff;
-    border-top: 1px solid #e0e0e0;
+    background-color: #f0EDE8;
+    border-top: 1px solid #f0EDE8;
     padding: 40px 0;
     margin-top: auto;
 }
@@ -113,7 +113,7 @@
 }
 
 .footer-section h3 {
-    color: #000000;
+    color: #161616;
     font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -123,7 +123,7 @@
 
 .footer-section p,
 .footer-section a {
-    color: #000000;
+    color: #161616;
     text-decoration: none;
     font-size: 0.85rem;
     line-height: 1.6;
@@ -152,8 +152,8 @@
 .social-link {
     width: 32px;
     height: 32px;
-    border: 1px solid #000000;
-    color: #000000;
+    border: 1px solid #161616;
+    color: #161616;
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -165,7 +165,7 @@
 .social-link:hover {
     background-color: #a20301;
     border-color: #a20301;
-    color: #ffffff;
+    color: #f0EDE8;
 }
 
 .social-link svg {
@@ -173,7 +173,7 @@
 }
 
 .social-link:hover svg {
-    fill: #ffffff;
+    fill: #f0EDE8;
 }
 
 .social-icon {
@@ -185,12 +185,12 @@
 .footer-bottom {
     margin-top: 30px;
     padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid #f0EDE8;
     text-align: center;
 }
 
 .footer-bottom p {
-    color: #000000;
+    color: #161616;
     font-size: 0.75rem;
     opacity: 0.5;
 }

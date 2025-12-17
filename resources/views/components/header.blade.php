@@ -64,8 +64,8 @@
 
 
 .site-header {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e0e0e0;
+    background-color: #f0EDE8;
+    border-bottom: 1px solid #f0EDE8;
     padding: 30px 0;
     font-family: 'Arial', sans-serif;
 }
@@ -144,7 +144,7 @@
 .icon-btn svg {
     width: 24px;
     height: 24px;
-    fill: #000;
+    fill: #161616;
     transition: opacity 0.3s;
 }
 
@@ -155,34 +155,34 @@
 /* REGISTER */
 .register-btn {
     background-color: transparent;
-    border: 1px solid #000;
+    border: 1px solid #161616;
     padding: 8px 20px;
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     cursor: pointer;
     transition: all 0.3s;
-    color: #000;
+    color: #161616;
 }
 
 .register-btn:hover {
     background-color: #a20301;
-    color: #fff;
+    color: #f0EDE8;
     border-color: #a20301;
 }
 
 /* LOGOUT */
 .logout-btn {
     background: none;
-    border: 1px solid #000;
+    border: 1px solid #161616;
     padding: 8px 20px;
     cursor: pointer;
     transition: all 0.3s;
 }
 
 .logout-btn:hover {
-    background-color: #000;
-    color: #fff;
+    background-color: #161616;
+    color: #f0EDE8;
 }
 
 /* RESPONSIVE */
