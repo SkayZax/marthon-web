@@ -7,5 +7,3 @@
 
     @endforeach
 @endsection
-
-

@@ -25,3 +25,9 @@
 <x-footer/>
 </body>
 </html>
+
+<style>
+    body{
+        background-color: #191919ff;
+    }
+</style>
