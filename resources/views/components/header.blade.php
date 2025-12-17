@@ -1,21 +1,37 @@
 <header>Ma super application</header>
 
 <nav>
-    <a href="{{ route('accueil') }}">Accueil</a>
-    <a href="{{ route('contact') }}">Contact</a>
-    <a href="{{ route('apropos') }}">À propos</a>
+    <x-bouton onclick="window.location='{{ route('accueil') }}'">
+        Accueil
+    </x-bouton>
+
+    <x-bouton onclick="window.location='{{ route('contact') }}'">
+        Contact
+    </x-bouton>
+
+    <x-bouton onclick="window.location='{{ route('apropos') }}'">
+        À propos
+    </x-bouton>
 
     @auth
-        {{ Auth::user()->name }}
-        <a href="{{ route('logout') }}"
-           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+        <span>{{ Auth::user()->name }}</span>
+
+        <x-bouton
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+        >
             Logout
-        </a>
+        </x-bouton>
+
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
             @csrf
         </form>
     @else
-        <a href="{{ route('login') }}">Login</a>
-        <a href="{{ route('register') }}">Register</a>
+        <x-bouton onclick="window.location='{{ route('login') }}'">
+            Login
+        </x-bouton>
+
+        <x-bouton onclick="window.location='{{ route('register') }}'">
+            Register
+        </x-bouton>
     @endauth
 </nav>
