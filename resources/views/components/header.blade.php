@@ -185,22 +185,4 @@
     color: #f0EDE8;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .header-container {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .main-nav {
-        position: static;
-        transform: none;
-    }
-
-    .main-nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 20px;
-    }
-}
 </style>
