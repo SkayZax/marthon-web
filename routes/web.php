@@ -3,7 +3,8 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
-
+Route::get('/articles/rythme/{id}', [ArticleController::class, 'showRythme'])
+    ->name("articles.rythme");
 
 // --------------
 // PAGES ARTICLES
