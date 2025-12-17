@@ -22,8 +22,7 @@
 
         @if($article->image)
             <p><strong>Photo :</strong></p>
-            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
-        @endif
+            <img src="{{ $article->image }}" alt="Image de l'article">        @endif
 
         @if($article->media)
             <p>

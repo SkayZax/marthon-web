@@ -34,6 +34,17 @@
 
         {{-- Partie droite --}}
         <div class="header-right">
+
+    @auth
+        <x-bouton onclick="window.location='{{ route('articles.create') }}'">
+            Créer un article
+        </x-bouton>
+
+        <span>{{ Auth::user()->name }}</span>
+
+
+            @endauth
+
             @auth
                 <x-bouton onclick="window.location='{{ route('articles.create') }}'">
                     Créer un article
