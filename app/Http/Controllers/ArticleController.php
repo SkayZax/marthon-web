@@ -48,7 +48,7 @@ class ArticleController extends Controller
             'titre' => ['required', 'string', 'max:255'],
             'resume' => ['required', 'string'],
             'texte' => ['required', 'string'],
-            'image' => ['required', 'string', 'max:255'],
+            'image' => ['required', 'url', 'max:8192'],
             'media' => ['required', 'string', 'max:255'],
             'en_ligne' => ['nullable', 'boolean'],
 

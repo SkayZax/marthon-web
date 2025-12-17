@@ -31,6 +31,13 @@
                 <a href="{{ $article->media }}">{{ $article->media }}</a>
             </p>
         @endif
+        @if(!empty($article->media))
+            <audio controls preload="metadata" style="width: 100%;">
+                <source src="{{ $article->media }}" type="audio/mpeg">
+                Votre navigateur ne supporte pas l’audio HTML5.
+            </audio>
+        @endif
+
 
         <h2>Caractéristiques</h2>
         <ul>

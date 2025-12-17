@@ -27,8 +27,15 @@
         </div>
 
         <div>
-            <label for="media">Média (lien/chemin)</label><br>
-            <input id="media" name="media" type="text" value="{{ old('media') }}" required>
+            <label for="media">Audio MP3 (URL directe)</label><br>
+            <input
+                    id="media"
+                    name="media"
+                    type="url"
+                    value="{{ old('media') }}"
+                    placeholder="https://exemple.com/audio/son.mp3"
+                    required
+            >
         </div>
 
         <div>
