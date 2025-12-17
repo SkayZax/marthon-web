@@ -10,6 +10,9 @@ use App\Http\Controllers\ArticleController;
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])
     ->name("articles.show");
+Route::get('/articles/rythme/{id}', [ArticleController::class, 'showRythme'])
+    ->name("articles.rythme");
+
 
 
 // --------------------
