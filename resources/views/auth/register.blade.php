@@ -7,7 +7,8 @@
     <input type="email" name="email" required placeholder="Email" /><br />
     <input type="password" name="password" required placeholder="password" /><br />
     <input type="password" name="password_confirmation" required placeholder="password" /><br />
-    <input type="submit" /><br />
+    <x-bouton type="submit" variant="primary">S'enregistrer</x-bouton>
+
 </form>
 Déjà un compte ? <a href="{{route("login")}}">Connectez vous</a>
 
