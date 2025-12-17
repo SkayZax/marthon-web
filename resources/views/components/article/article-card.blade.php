@@ -26,7 +26,6 @@
         <p>{{$article->texte}}</p>
     </details>
 
-    @if($article->media)
-        <p><a href="{{ $article->media }}" target="_blank"> Voir le média</a></p>
-    @endif
+
+        <p><a href="/articles/{{ $article->id }}"> Voir l'article</a></p>
 </article>
