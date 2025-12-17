@@ -2,6 +2,13 @@
 @source "../views/**/*.blade.php";
 @source "../js/**/*.js";
 
+@font-face {
+    font-family: 'Zaza';
+    src: url('./fonts/ZazaZipGongh-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 body {
     font-family: serif;
 }
