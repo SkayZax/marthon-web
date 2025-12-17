@@ -112,12 +112,11 @@
     text-transform: uppercase;
     letter-spacing: 1px;
     cursor: pointer;
-    color: #000;
-    transition: opacity 0.3s;
+    color: #161616;
 }
 
 .main-nav button:hover {
-    opacity: 0.6;
+    color: #a20301;
 }
 
 /* PARTIE DROITE */
@@ -163,11 +162,13 @@
     letter-spacing: 1px;
     cursor: pointer;
     transition: all 0.3s;
+    color: #000;
 }
 
 .register-btn:hover {
-    background-color: #000;
+    background-color: #a20301;
     color: #fff;
+    border-color: #a20301;
 }
 
 /* LOGOUT */
