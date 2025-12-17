@@ -9,9 +9,8 @@ use App\Http\Controllers\ArticleController;
 // PAGES ARTICLES
 // --------------
 
-Route::get('/articles{id}', function () {
-    return view('articles.show');
-})->name("articles");
+Route::get('/articles/{id}', [ArticleController::class, 'show'])
+    ->name("articles.show");
 
 
 // --------------------
