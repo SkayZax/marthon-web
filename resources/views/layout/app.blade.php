@@ -6,44 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     @vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-<header>Ma super application</header>
-<nav>
-    <x-bouton onclick="window.location='{{ route('accueil') }}'">
-        Accueil
-    </x-bouton>
-
-    <x-bouton onclick="window.location='{{ route('contact') }}'">
-        Contact
-    </x-bouton>
-
-    <x-bouton onclick="window.location='{{ route('apropos') }}'">
-        À propos
-    </x-bouton>
-
-    @auth
-        {{ Auth::user()->name }}
-
-        <x-bouton
-                onclick="document.getElementById('logout').submit(); return false;"
-        >
-            Logout
-        </x-bouton>
-        <form id="logout" action="{{ route('logout') }}" method="post" style="display:none;">
-            @csrf
-        </form>
-    @else
-        <x-bouton onclick="window.location='{{ route('login') }}'">
-            Login
-        </x-bouton>
-
-        <x-bouton onclick="window.location='{{ route('register') }}'">
-            Register
-        </x-bouton>
-    @endauth
-</nav>
-
+<x-header/>
 <main>
     <!-- ALERT -->
     @if ($errors->any())
@@ -55,8 +21,12 @@
     @endif
 
     @yield("contenu")
+
+    <div class="bg-blue-500 text-white p-4 rounded">
+        Tailwind OK ✅
+    </div>
 </main>
 
-<footer>IUT de Lens</footer>
+<x-footer/>
 </body>
 </html>
