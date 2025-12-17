@@ -9,5 +9,11 @@
         {{ $article->user->name ?? 'User '.$article->user_id }}
     </small>
 
+    @if($article->image)
+        <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" style="display:block; margin: 10px 0; max-width: 200px;">
+    @endif
+
+    <p><strong>{{ $article->resume }}</strong></p>
+
 
 </article>
