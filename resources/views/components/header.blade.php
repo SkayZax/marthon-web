@@ -34,23 +34,18 @@
 
         {{-- Partie droite --}}
         <div class="header-right">
-
-    @auth
-        <x-bouton onclick="window.location='{{ route('articles.create') }}'">
-            Créer un article
-        </x-bouton>
-
-        <span>{{ Auth::user()->name }}</span>
-
             @auth
+                <x-bouton onclick="window.location='{{ route('articles.create') }}'">
+                    Créer un article
+                </x-bouton>
+
                 <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
                     {{ Auth::user()->name }}
                 </span>
 
-
                 <x-bouton
-                    class="logout-btn"
-                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                        class="logout-btn"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                 >
                     Déconnexion
                 </x-bouton>
@@ -59,20 +54,13 @@
                     @csrf
                 </form>
             @else
-                <x-bouton
-                        onclick="window.location='{{ route('login') }}'"
-                        class="register-btn"
-                >
+                <x-bouton onclick="window.location='{{ route('login') }}'" class="register-btn">
                     Me connecter
                 </x-bouton>
-                <x-bouton
-                    onclick="window.location='{{ route('register') }}'"
-                    class="register-btn"
-                >
+                <x-bouton onclick="window.location='{{ route('register') }}'" class="register-btn">
                     S'inscrire
                 </x-bouton>
             @endauth
-
         </div>
     </div>
 </header>

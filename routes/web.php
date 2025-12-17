@@ -24,13 +24,21 @@ Route::get('/articles/create', [ArticleController::class, 'create'])
     ->middleware('auth')
     ->name('articles.create');
 
+Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])
+    ->middleware('auth')
+    ->name('articles.edit');
+
+Route::put('/articles/{id}', [ArticleController::class, 'update'])
+    ->middleware('auth')
+    ->name('articles.update');
+
 Route::post('/articles', [ArticleController::class, 'store'])
     ->middleware('auth')
     ->name('articles.store');
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])
     ->whereNumber('id')
-    ->name("articles.show");
+    ->name('articles.show');
 
 
 // --------------------

@@ -43,6 +43,61 @@ class ArticleController extends Controller
     }
 
 
+    public function edit(int $id)
+    {
+        $article = Article::findOrFail($id);
+
+        // Vérifie que l'utilisateur connecté est l'auteur
+        if ($article->user_id !== auth()->id()) {
+            abort(403, "Vous n'avez pas la permission d'éditer cet article.");
+        }
+
+        return view('articles.edit', [
+            'article' => $article,
+            'rythmes' => Rythme::orderBy('texte')->get(),
+            'accessibilites' => Accessibilite::orderBy('texte')->get(),
+            'conclusions' => Conclusion::orderBy('texte')->get(),
+        ]);
+    }
+
+    public function update(Request $request, int $id)
+    {
+        $article = Article::findOrFail($id);
+
+        if ($article->user_id !== auth()->id()) {
+            abort(403, "Vous n'avez pas la permission de modifier cet article.");
+        }
+
+        $validated = $request->validate([
+            'titre' => ['required', 'string', 'max:255'],
+            'resume' => ['required', 'string'],
+            'texte' => ['required', 'string'],
+            'image' => ['required', 'url', 'max:8192'],
+            'media' => ['nullable', 'string', 'max:255'],
+            'en_ligne' => ['nullable', 'boolean'],
+
+            'rythme_id' => ['required', 'integer', 'exists:rythmes,id'],
+            'accessibilite_id' => ['required', 'integer', 'exists:accessibilites,id'],
+            'conclusion_id' => ['required', 'integer', 'exists:conclusions,id'],
+        ]);
+
+        $article->update([
+            'titre' => $validated['titre'],
+            'resume' => $validated['resume'],
+            'texte' => $validated['texte'],
+            'image' => $validated['image'],
+            'media' => $validated['media'] ?? null,
+            'en_ligne' => (bool) ($validated['en_ligne'] ?? false),
+            'rythme_id' => $validated['rythme_id'],
+            'accessibilite_id' => $validated['accessibilite_id'],
+            'conclusion_id' => $validated['conclusion_id'],
+        ]);
+
+        return redirect()->route('articles.edit', $article->id)
+            ->with('success', 'Article mis à jour avec succès !');
+    }
+
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -65,7 +120,6 @@ class ArticleController extends Controller
             'image' => $validated['image'],
             'media' => $validated['media'],
             'en_ligne' => (bool) ($validated['en_ligne'] ?? false),
-
             'nb_vues' => 0,
             'user_id' => $request->user()->id,
             'rythme_id' => $validated['rythme_id'],
@@ -73,12 +127,14 @@ class ArticleController extends Controller
             'conclusion_id' => $validated['conclusion_id'],
         ]);
 
-        return redirect()->route('articles.show', $article->id);
+        return redirect()->route('articles.show', $article->id)
+            ->with('success', 'Article créé avec succès !');
     }
 
 
     public function show(int $id)
     {
+        // Récupère l'article sans filtrer sur en_ligne pour pouvoir vérifier ensuite
         $article = Article::query()
             ->with([
                 'editeur',
@@ -88,9 +144,15 @@ class ArticleController extends Controller
                 'avis.user',
                 'likes',
             ])
-            ->where('en_ligne', true)
             ->findOrFail($id);
 
+        // Si l'article n'est pas en ligne
+        if (!$article->en_ligne) {
+            // Redirige vers la page d'édition de l'article
+            return redirect()->route('articles.edit', $article->id);
+        }
+
+        // Sinon, incrémente les vues et affiche
         $article->increment('nb_vues');
 
         $likesPositifs = $article->likes->where('pivot.nature', true)->count();
