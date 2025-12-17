@@ -4,21 +4,19 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
 
-Route::get('/home', function () {
-    return view('home');
-})->name("home");
+// --------------
+// PAGES ARTICLES
+// --------------
 
-Route::get('/contact', function () {
-    return view('static.contact');
-})->name("contact");
+Route::get('/articles', function () {
+    return view('articles.index');
+})->name("articles");
 
-Route::get('/apropos', function () {
-    return view('static.apropos');
-})->name("apropos");
+
+// --------------------
+// PAGES LOGIN/REGISTER
+// --------------------
 
 Route::get('/login', function () {
     return view('auth.login');
@@ -27,3 +25,30 @@ Route::get('/login', function () {
 Route::get('/register', function () {
     return view('auth.register');
 })->name("register");
+
+
+
+
+// -----------------
+// PAGES STATIQUES
+// -----------------
+
+// Page de l'accueil
+Route::get('/', function () {
+    return view('welcome');
+})->name("accueil");
+
+// Page personnel de l'utilisateur
+Route::get('/home', function () {
+    return view('home');
+})->name("home");
+
+// Page de contact
+Route::get('/contact', function () {
+    return view('static.contact');
+})->name("contact");
+
+// Page à propos
+Route::get('/apropos', function () {
+    return view('static.apropos');
+})->name("apropos");
