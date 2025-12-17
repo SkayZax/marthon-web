@@ -8,10 +8,6 @@ Route::get('/', function () {
     return view('welcome');
 })->name("accueil");
 
-Route::get('/contact', function () {
-    return view('contact');
-})->name("contact");
-
 Route::get('/home', function () {
     return view('home');
 })->name("home");
