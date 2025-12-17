@@ -7,7 +7,3 @@
 
     @endforeach
 @endsection
-
-    <h1>Salut la team</h1>
-
-@endsection
