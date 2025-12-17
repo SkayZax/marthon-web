@@ -1,14 +1,14 @@
 @props([
-    'type' => 'button',      // type HTML : button, submit, reset
-    'variant' => 'primary',  // style logique : primary, secondary
-    'route' => null          // route optionnelle pour redirection
+    'type' => 'button',
+    'variant' => 'primary',
+    'onclick' => null
 ])
 
 <button
         type="{{ $type }}"
         {{ $attributes }}
-        @if($route)
-            onclick="window.location='{{ route($route) }}'"
+        @if($onclick)
+            onclick="{{ $onclick }}"
         @endif
         data-variant="{{ $variant }}"
 >
