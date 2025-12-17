@@ -11,8 +11,8 @@
 <header>Ma super application</header>
 <nav>
     <a href="{{route('accueil')}}">Accueil</a>
-    <a href="{{route('test-vite')}}">Test Vite</a>
-    <a href="#">Contact</a>
+    <a href="{{route('contact')}}">Contact</a>
+    <a href="{{route('apropos')}}">À propos</a>
 
     @auth
         {{Auth::user()->name}}
