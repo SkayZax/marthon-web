@@ -15,5 +15,18 @@
 
     <p><strong>{{ $article->resume }}</strong></p>
 
+    <ul>
+        <li>Rythme : {{ $article->rythme->nom ?? 'N/A' }}</li>
+        <li>Accessibilité : {{ $article->accessibilite->nom ?? 'N/A' }}</li>
+        <li>Conclusion : {{ $article->conclusion->nom ?? 'N/A' }}</li>
+    </ul>
 
+    <details>
+        <summary>Lire le contenu</summary>
+        <p>{{$article->texte}}</p>
+    </details>
+
+    @if($article->media)
+        <p><a href="{{ $article->media }}" target="_blank"> Voir le média</a></p>
+    @endif
 </article>
