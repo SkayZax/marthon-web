@@ -28,6 +28,16 @@
 </nav>
 
 <main>
+    <!-- ALERT -->
+    @if ($errors->any())
+        @foreach ($errors->all() as $error)
+            <x-alert-box type="error">
+                {{ $error }}
+            </x-alert-box><br>
+        @endforeach
+    @endif
+
+
     @yield("contenu")
 </main>
 
