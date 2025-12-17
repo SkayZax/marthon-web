@@ -64,16 +64,20 @@
 </header>
 
 <style>
+
+:root {
+    --black: #161616;
+    --red: #a20301;
+    --white: #ffffff;
+} 
+
     /* HEADER */
-
-
-
 .site-header {
-    background-color: #f0EDE8;
-    border-bottom: 1px solid #f0EDE8;
+    background-color: var(--black);
+    border-bottom: 1px solid var(--white);
     padding: 30px 0;
-    font-family: 'Arial', sans-serif;
-}
+    font-family: 'Roboto', sans-serif;
+} 
 
 /* CONTAINER */
 .header-container {
@@ -117,77 +121,70 @@
     text-transform: uppercase;
     letter-spacing: 1px;
     cursor: pointer;
-    color: #161616;
-}
+    color: var(--white);
+} 
 
 .main-nav button:hover {
-    color: #a20301;
+    color: var(--red);
 }
 
 /* PARTIE DROITE */
 .header-right {
     margin-left: auto;
-    display: flex;
+    fill: var(--white);
     align-items: center;
     gap: 20px;
-}
+} 
 
 /* USER */
 .user-name {
+    border: 1px solid var(--white);
     font-size: 0.9rem;
     font-weight: 500;
-}
+} 
 
 /* ICON BUTTON */
 .icon-btn {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-}
-
-.icon-btn svg {
-    width: 24px;
-    height: 24px;
-    fill: #161616;
-    transition: opacity 0.3s;
-}
-
-.icon-btn:hover svg {
-    opacity: 0.6;
-}
-
-/* REGISTER */
-.register-btn {
-    background-color: transparent;
-    border: 1px solid #161616;
-    padding: 8px 20px;
+    background-color: var(--red);
+    color: var(--white);
+    border: 1px solid var(--red);
+    padding: 8px 12px;
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     cursor: pointer;
     transition: all 0.3s;
-    color: #161616;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 4px;
+}
+
+.register-btn {
+    background-color: var(--white);
+    color: var(--black);
+    border-color: var(--red);
+    cursor: pointer;
 }
 
 .register-btn:hover {
-    background-color: #a20301;
-    color: #f0EDE8;
-    border-color: #a20301;
+    background-color: var(--red);
+    color: var(--white);
+    border-color: var(--red);
 }
 
 /* LOGOUT */
 .logout-btn {
     background: none;
-    border: 1px solid #161616;
+    border: 1px solid var(--black);
     padding: 8px 20px;
     cursor: pointer;
     transition: all 0.3s;
 }
 
 .logout-btn:hover {
-    background-color: #161616;
-    color: #f0EDE8;
+    background-color: var(--black);
+    color: var(--white);
 }
 
 </style>
