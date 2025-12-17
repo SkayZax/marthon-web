@@ -20,8 +20,30 @@ Route::middleware('auth')->group(function () {
 // PAGES ARTICLES
 // --------------
 
+Route::get('/articles/create', [ArticleController::class, 'create'])
+    ->middleware('auth')
+    ->name('articles.create');
+
+Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])
+    ->middleware('auth')
+    ->name('articles.edit');
+
+Route::middleware('auth')->group(function () {
+    Route::put('/articles/{id}/toggle', [ArticleController::class, 'toggleEnLigne'])
+        ->name('articles.toggle');
+});
+
+Route::put('/articles/{id}', [ArticleController::class, 'update'])
+    ->middleware('auth')
+    ->name('articles.update');
+
+Route::post('/articles', [ArticleController::class, 'store'])
+    ->middleware('auth')
+    ->name('articles.store');
+
 Route::get('/articles/{id}', [ArticleController::class, 'show'])
-    ->name("articles.show");
+    ->whereNumber('id')
+    ->name('articles.show');
 
 
 // --------------------
@@ -35,8 +57,6 @@ Route::get('/login', function () {
 Route::get('/register', function () {
     return view('auth.register');
 })->name("register");
-
-
 
 
 // -----------------
