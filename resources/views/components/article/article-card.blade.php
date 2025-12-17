@@ -1,40 +1,6 @@
 @props(['article'])
 
 
-
-    <small>
-        {{ $article->created_at->format('d/m/Y') }} — {{ $article->nb_vues }} vues —
-        {{ $article->en_ligne ? 'en ligne ' : 'pas en ligne ' }} —
-        {{ $article->user->name ?? 'User '.$article->user_id }}
-    </small>
-
-    @if($article->image)
-        <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" style="display:block; margin: 10px 0; max-width: 200px;">
-    @endif
-
-    <p><strong>{{ $article->resume }}</strong></p>
-
-    <ul>
-
-
-
-
-
-        @if($article->rythme)
-            <a href="{{ route('articles.rythme', ['id' => $article->rythme_id]) }}">
-            <li>Rythme : {{ $article->rythme->texte ?? 'N/A' }}</li>
-            </a>
-
-        @endif
-        <li>Accessibilité : {{ $article->accessibilite->texte ?? 'N/A' }}</li>
-        <li>Conclusion : {{ $article->conclusion->texte ?? 'N/A' }}</li>
-    </ul>
-
-    <details>
-        <summary>Lire le contenu</summary>
-        <p>{{$article->texte}}</p>
-    </details>
-=======
 <style>
 .article-card {
    background-color: #0a0a0a;
@@ -47,7 +13,6 @@
    flex-direction: column;
    height: 100%;
 }
-
 
 
 .article-card::after {
