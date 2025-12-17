@@ -1,9 +1,13 @@
 @props(['article'])
 
-<article style="border: 1px solid; padding: 1em; margin-bottom: 1em;">
+<article style="border: 1px solid #e6e9ee;
+    background: #fff;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 10px;">
     <h2>{{ $article->titre }}</h2>
 
-    <small>
+    <small style="color:red; font-size:0.9rem;">
         {{ $article->created_at->format('d/m/Y') }} — {{ $article->nb_vues }} vues —
         {{ $article->en_ligne ? 'en ligne ' : 'pas en ligne ' }} —
         {{ $article->user->name ?? 'User '.$article->user_id }}
