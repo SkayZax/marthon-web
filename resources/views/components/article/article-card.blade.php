@@ -119,5 +119,4 @@
                </svg>
                {{ $article->user->name ?? 'User '.$article->user_id }}
            </span>
-       </div>
 </article>
