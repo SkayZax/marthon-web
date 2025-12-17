@@ -51,7 +51,7 @@
     .btn-home {
         display: inline-block;
         margin-top: 1rem;
-        background: linear-gradient(180deg, var(--red), #e11d48);
+        background-color: var(--red);
         color: var(--white);
         padding: 10px 18px;
         border-radius: 8px;
@@ -65,7 +65,8 @@
     .btn-home:hover {
         transform: translateY(-2px);
         box-shadow: 0 10px 36px rgba(255,45,45,0.2);
-        opacity: 0.98;
+        background-color: var(--white);
+        color: var(--black);
     }
 
     @media (max-width: 480px) {
