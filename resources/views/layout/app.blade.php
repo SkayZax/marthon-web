@@ -28,15 +28,16 @@
 </nav>
 
 <main>
+    <!-- ALERT -->
     @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
+        @foreach ($errors->all() as $error)
+            <x-alert-box type="error">
+                {{ $error }}
+            </x-alert-box><br>
+        @endforeach
     @endif
+
+
     @yield("contenu")
 </main>
 
