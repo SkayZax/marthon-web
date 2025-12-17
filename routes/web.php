@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Route;
 // PAGES ARTICLES
 // --------------
 
-Route::get('/articles', function () {
-    return view('articles.index');
+Route::get('/articles{id}', function () {
+    return view('articles.show');
 })->name("articles");
 
 
