@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Article;
 use Illuminate\Http\Request;
 
@@ -15,6 +16,31 @@ class ArticleController extends Controller
             ->get();
         return view('welcome', [
             'articles' => $articles
+        ]);
+    }
+
+    public function show(int $id)
+    {
+        $article = Article::with([
+            'editeur',
+            'rythme',
+            'accessibilite',
+            'conclusion',
+            'avis.user',
+            'likes',
+        ])
+            ->where('en_ligne', true)
+            ->findOrFail($id);
+
+        $article->increment('nb_vues');
+
+        $likesPositifs = $article->likes->where('pivot.nature', true)->count();
+        $likesNegatifs = $article->likes->where('pivot.nature', false)->count();
+
+        return view('articles.show', [
+            'article' => $article,
+            'likesPositifs' => $likesPositifs,
+            'likesNegatifs' => $likesNegatifs,
         ]);
     }
 }
