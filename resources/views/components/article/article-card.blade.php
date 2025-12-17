@@ -16,9 +16,9 @@
     <p><strong>{{ $article->resume }}</strong></p>
 
     <ul>
-        <li>Rythme : {{ $article->rythme->nom ?? 'N/A' }}</li>
-        <li>Accessibilité : {{ $article->accessibilite->nom ?? 'N/A' }}</li>
-        <li>Conclusion : {{ $article->conclusion->nom ?? 'N/A' }}</li>
+        <li>Rythme : {{ $article->rythme->texte ?? 'N/A' }}</li>
+        <li>Accessibilité : {{ $article->accessibilite->texte ?? 'N/A' }}</li>
+        <li>Conclusion : {{ $article->conclusion->texte ?? 'N/A' }}</li>
     </ul>
 
     <details>
