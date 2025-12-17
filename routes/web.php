@@ -28,6 +28,11 @@ Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])
     ->middleware('auth')
     ->name('articles.edit');
 
+Route::middleware('auth')->group(function () {
+    Route::put('/articles/{id}/toggle', [ArticleController::class, 'toggleEnLigne'])
+        ->name('articles.toggle');
+});
+
 Route::put('/articles/{id}', [ArticleController::class, 'update'])
     ->middleware('auth')
     ->name('articles.update');

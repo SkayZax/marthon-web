@@ -98,6 +98,24 @@ class ArticleController extends Controller
     }
 
 
+    public function toggleEnLigne(int $id)
+    {
+        $article = Article::findOrFail($id);
+
+        // Vérifie que l'utilisateur connecté est l'auteur
+        if ($article->user_id !== auth()->id()) {
+            abort(403, "Vous n'avez pas la permission de modifier cet article.");
+        }
+
+        // Bascule en_ligne
+        $article->en_ligne = !$article->en_ligne;
+        $article->save();
+
+        return redirect()->back()
+            ->with('success', $article->en_ligne ? 'Article mis en ligne !' : 'Article retiré de la ligne !');
+    }
+
+
     public function store(Request $request)
     {
         $validated = $request->validate([

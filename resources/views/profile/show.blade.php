@@ -28,9 +28,21 @@
     <section>
         <h3>Articles en cours de rédaction</h3>
         @forelse($articlesEnCours as $article)
-            <div>
+            <div style="margin-bottom: 10px;">
                 <strong>{{ $article->titre }}</strong>
-                <small>(brouillon)</small>
+                <small>
+                    ({{ $article->en_ligne ? 'en ligne' : 'brouillon' }})
+                </small>
+
+                <form action="{{ route('articles.toggle', $article->id) }}" method="POST" style="display:inline;">
+                    @csrf
+                    @method('PUT')
+                    <button type="submit" class="btn">
+                        {{ $article->en_ligne ? 'Désactiver' : 'Mettre en ligne' }}
+                    </button>
+                </form>
+
+                <a href="{{ route('articles.edit', $article->id) }}">Modifier</a>
             </div>
         @empty
             <p>Aucun article en cours</p>
