@@ -19,9 +19,21 @@
         @endforeach
     @endif
 
+    @if (session('success'))
+        <x-alert-box type="success">
+            {{ session('success') }}
+        </x-alert-box><br>
+    @endif
+
     @yield("contenu")
 </main>
 
 <x-footer/>
 </body>
 </html>
+
+<style>
+    body{
+        background-color: #191919ff;
+    }
+</style>

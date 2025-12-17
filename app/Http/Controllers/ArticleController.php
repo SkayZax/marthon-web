@@ -21,7 +21,8 @@ class ArticleController extends Controller
         $articles = Article::query()
             ->with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
             ->where('en_ligne', true)
-            ->latest()
+            ->orderByDesc('nb_vues')
+            ->take(3)
             ->get();
 
         return view('welcome', [
