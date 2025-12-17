@@ -2,7 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\ArticleController;
 
 
 // --------------
@@ -34,9 +34,7 @@ Route::get('/register', function () {
 // -----------------
 
 // Page de l'accueil
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
+Route::get('/', [ArticleController::class, 'index'])->name('accueil');
 
 // Page personnel de l'utilisateur
 Route::get('/home', function () {

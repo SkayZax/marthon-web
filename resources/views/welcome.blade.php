@@ -1,7 +1,11 @@
 @extends("layout.app")
 
 @section('contenu')
-    C'est le point de départ.
 
+    @foreach($articles as $article)
+        <x-article.article-card :article="$article" />
 
+    @endforeach
 @endsection
+
+
