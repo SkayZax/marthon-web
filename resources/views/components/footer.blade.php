@@ -18,6 +18,7 @@
                 <h3>Navigation</h3>
                 <ul>
                     <li><a href="{{ route('accueil') }}">Accueil</a></li>
+                    <li><a href="{{ route('accueil') }}">Article</a></li>
                     <li><a href="{{ route('contact') }}">Contact</a></li>
                     <li><a href="{{ route('apropos') }}">À propos</a></li>
                 </ul>
@@ -74,12 +75,18 @@
 </footer>
 
 <style>
+    :root {
+    --black: #161616;
+    --red: #a20301;
+    --white: #ffffff;
+} 
     .site-footer {
-    background-color: #f0EDE8;
-    border-top: 1px solid #f0EDE8;
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--black);
+    border-top: 1px solid var(--white);
     padding: 40px 0;
     margin-top: auto;
-}
+} 
 
 .footer-container {
     width: 90%;
@@ -113,27 +120,26 @@
 }
 
 .footer-section h3 {
-    color: #161616;
+    color: var(--white);
     font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 15px;
-}
+} 
 
 .footer-section p,
 .footer-section a {
-    color: #161616;
+    color: var(--white);
     text-decoration: none;
     font-size: 0.85rem;
     line-height: 1.6;
-    opacity: 0.7;
-}
+} 
 
 .footer-section a:hover {
     opacity: 1;
-    color: #a20301;
-}
+    color: var(--red);
+} 
 
 .footer-section ul {
     list-style: none;
@@ -152,29 +158,30 @@
 .social-link {
     width: 32px;
     height: 32px;
-    border: 1px solid #161616;
-    color: #161616;
+    border: 1px solid var(--white);
+    color: var(--white);
+    background-color: var(--white);
     text-decoration: none;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s;
     border-radius: 2px;
-}
+} 
 
 .social-link:hover {
-    background-color: #a20301;
-    border-color: #a20301;
-    color: #f0EDE8;
-}
+    background-color: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+} 
 
 .social-link svg {
-    fill: #161616;
+    fill: var(--black);
 }
 
 .social-link:hover svg {
-    fill: #f0EDE8;
-}
+    fill: var(--white);
+} 
 
 .social-icon {
     width: 18px;
@@ -185,12 +192,11 @@
 .footer-bottom {
     margin-top: 30px;
     padding-top: 20px;
-    border-top: 1px solid #f0EDE8;
     text-align: center;
 }
 
 .footer-bottom p {
-    color: #161616;
+    color: var(--white);
     font-size: 0.75rem;
     opacity: 0.5;
 }
