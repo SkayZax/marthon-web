@@ -13,7 +13,7 @@ class ArticleController extends Controller
         $articles = Article::with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
             ->where('en_ligne', true)
             ->orderByDesc('nb_vues')
-            ->take(3)
+            ->take(6)
             ->get();
         return view('welcome', [
             'articles' => $articles
