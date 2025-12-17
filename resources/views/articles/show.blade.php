@@ -34,9 +34,9 @@
 
         <h2>Caractéristiques</h2>
         <ul>
-            <li>Rythme : {{ $article->rythme->nom ?? 'N/A' }}</li>
-            <li>Accessibilité : {{ $article->accessibilite->nom ?? 'N/A' }}</li>
-            <li>Conclusion : {{ $article->conclusion->nom ?? 'N/A' }}</li>
+            <li>Rythme : {{ $article->rythme->texte ?? 'N/A' }}</li>
+            <li>Accessibilité : {{ $article->accessibilite->texte ?? 'N/A' }}</li>
+            <li>Conclusion : {{ $article->conclusion->texte ?? 'N/A' }}</li>
         </ul>
 
         <h2>Contenu</h2>
