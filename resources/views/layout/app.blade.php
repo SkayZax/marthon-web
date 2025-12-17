@@ -19,6 +19,12 @@
         @endforeach
     @endif
 
+    @if (session('success'))
+        <x-alert-box type="success">
+            {{ session('success') }}
+        </x-alert-box><br>
+    @endif
+
     @yield("contenu")
 </main>
 

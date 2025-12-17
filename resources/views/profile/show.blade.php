@@ -1,10 +1,13 @@
-@extends('layouts.app')
+@extends('layout.app')
 
-@section('content')
+@section('contenu')
+
+    <h1>Mon profil</h1>
 
     {{-- Infos utilisateur --}}
     <section>
         <h2>{{ $user->name }}</h2>
+        <p>Email : {{ $user->email }}</p>
 
         <a href="{{ route('profile.edit') }}">
             Modifier mon profil
@@ -14,7 +17,6 @@
     {{-- Suivis --}}
     <section>
         <h3>Mes suivis</h3>
-
         @forelse($suivis as $suivi)
             <div>{{ $suivi->name }}</div>
         @empty
@@ -25,7 +27,6 @@
     {{-- Articles en cours de rédaction --}}
     <section>
         <h3>Articles en cours de rédaction</h3>
-
         @forelse($articlesEnCours as $article)
             <div>
                 <strong>{{ $article->titre }}</strong>
@@ -39,7 +40,6 @@
     {{-- Articles aimés --}}
     <section>
         <h3>Articles aimés</h3>
-
         @forelse($articlesLikes as $article)
             <div>{{ $article->titre }}</div>
         @empty
