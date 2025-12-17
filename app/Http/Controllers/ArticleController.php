@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
-use App\Models\Rythme;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -43,20 +42,6 @@ class ArticleController extends Controller
             'article' => $article,
             'likesPositifs' => $likesPositifs,
             'likesNegatifs' => $likesNegatifs,
-        ]);
-    }
-
-
-    public function showRythme( $id)
-    {
-        $articles = Article::where('rythme_id', $id)
-            ->with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
-            ->where('en_ligne', true)
-            ->latest()
-            ->get();
-
-        return view('articles.rythme', [
-            'articles' => $articles
         ]);
     }
 }
