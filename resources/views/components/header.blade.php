@@ -42,6 +42,9 @@
 
         <span>{{ Auth::user()->name }}</span>
 
+
+            @endauth
+
             @auth
                 <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
                     {{ Auth::user()->name }}

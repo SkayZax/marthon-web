@@ -22,8 +22,15 @@
         </div>
 
         <div>
-            <label for="image">Image (chemin/nom)</label><br>
-            <input id="image" name="image" type="text" value="{{ old('image') }}" required>
+            <label for="image">Image (URL)</label><br>
+            <input
+                    id="image"
+                    name="image"
+                    type="url"
+                    value="{{ old('image') }}"
+                    placeholder="https://exemple.com/image.jpg"
+                    required
+            >
         </div>
 
         <div>
