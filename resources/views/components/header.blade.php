@@ -15,7 +15,7 @@
                     </x-bouton>
                 </li>
                 <li>
-                    <x-bouton onclick="window.location='{{ route('contact') }}'">
+                    <x-bouton onclick="window.location='{{ route('accueil') }}'">
                         Articles
                     </x-bouton>
                 </li>
@@ -36,7 +36,7 @@
         <div class="header-right">
 
             @auth
-                <span class="user-name">
+                <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
                     {{ Auth::user()->name }}
                 </span>
 
@@ -51,6 +51,12 @@
                     @csrf
                 </form>
             @else
+                <x-bouton
+                        onclick="window.location='{{ route('login') }}'"
+                        class="register-btn"
+                >
+                    Me connecter
+                </x-bouton>
                 <x-bouton
                     onclick="window.location='{{ route('register') }}'"
                     class="register-btn"
@@ -142,6 +148,7 @@
     font-size: 0.9rem;
     font-weight: 500;
     color: white;
+    cursor: pointer;
 } 
 
 /* ICON BUTTON */
