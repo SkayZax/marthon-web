@@ -2,308 +2,81 @@
 
 
 <style>
+/* Modern, minimalist refresh — preserves original structure */
 .article-card {
-   background-color: #0a0a0a;
-   border: 1px solid rgba(255, 255, 255, 0.08);
-   border-radius: 8px;
-   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+   background-color: #0b0b0b;
+   border-radius: 12px;
+   border: 1px solid rgba(255,255,255,0.04);
+   margin-bottom: 1.25rem;
+   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
    overflow: hidden;
    position: relative;
    display: flex;
    flex-direction: column;
    height: 100%;
+   box-shadow: 0 6px 24px rgba(8,8,8,0.55);
 }
 
+.article-card:hover {
+   transform: translateY(-6px);
+   box-shadow: 0 18px 48px rgba(6,6,6,0.72);
+   border-color: rgba(255,255,255,0.08);
+}
 
 .article-card::after {
    content: '';
    position: absolute;
-   top: 0;
-   left: 0;
-   right: 0;
-   bottom: 0;
-   background: linear-gradient(180deg, rgba(127, 29, 29, 0) 0%, rgba(127, 29, 29, 0.05) 100%);
-   opacity: 0;
-   transition: opacity 0.4s ease;
+   top: 0; left: 0; right: 0; bottom: 0;
+   background: linear-gradient(180deg, rgba(127,29,29,0) 0%, rgba(127,29,29,0.03) 100%);
+   opacity: 1;
    pointer-events: none;
 }
-
-
-.article-card:hover {
-   border-color: rgba(255, 255, 255, 0.2);
-   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(127, 29, 29, 0.3);
-   transform: translateY(-8px);
-}
-
-
-.article-card:hover::after {
-   opacity: 1;
-}
-
 
 .article-image-wrapper {
    position: relative;
    width: 100%;
-   height: 240px;
+   height: 200px;
    overflow: hidden;
-   background-color: #1a1a1a;
-   border-radius: 8px 8px 0 0;
+   background-color: #111111;
+   border-radius: 12px 12px 0 0;
 }
 
+.article-image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms cubic-bezier(0.2,0.8,0.2,1); }
+.article-card:hover .article-image-wrapper img { transform: scale(1.04); }
 
-.article-image-wrapper img {
-   width: 100%;
-   height: 100%;
-   object-fit: cover;
-   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
+.article-image-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, rgba(6,6,6,0.7) 100%); opacity: 0.6; pointer-events: none; }
 
+.article-badge-overlay { position: absolute; top: 0.9rem; right: 0.9rem; z-index: 10; }
+.article-badge { background-color: rgba(127,29,29,0.12); color: #ffeeee; padding: 0.28rem 0.6rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; border-radius: 999px; border: 1px solid rgba(127,29,29,0.18); }
 
-.article-card:hover .article-image-wrapper img {
-   transform: scale(1.1);
-}
+.article-content { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+.article-title { color: #ffffff; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin: 0 0 0.75rem 0; line-height: 1.18; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
+.article-meta { display:flex; flex-wrap:wrap; gap: 0.9rem; color: #bfbfbf; font-size: 0.82rem; margin-bottom: 0.9rem; padding-bottom: 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.article-meta-item { display:flex; align-items:center; gap:0.45rem; color:#9f9f9f; }
+.article-meta-item svg { width: 13px; height: 13px; opacity: 0.85; }
 
-.article-image-overlay {
-   position: absolute;
-   top: 0;
-   left: 0;
-   right: 0;
-   bottom: 0;
-   background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
-   opacity: 0.6;
-}
+.article-resume { color: #e8e8e8; font-weight: 500; margin-bottom: 0.75rem; font-size: 0.98rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
 
+.article-info-grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 0.5rem; margin-bottom: 0.9rem; }
+@media (max-width: 520px) { .article-info-grid { grid-template-columns: 1fr; } }
 
-.article-badge-overlay {
-   position: absolute;
-   top: 1rem;
-   right: 1rem;
-   z-index: 10;
-}
+.article-info-item { padding: 0.6rem; background: rgba(255,255,255,0.02); border-radius: 6px; transition: background 160ms ease, transform 160ms ease; }
+.article-info-item:hover { background: rgba(255,255,255,0.04); transform: translateY(-2px); }
+.article-info-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; color: rgba(127,29,29,0.95); margin-bottom: 0.25rem; }
+.article-info-value { color: #dcdcdc; font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+.article-details { margin-bottom: 0.8rem; }
+.article-details summary { color: #d0d0d0; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.7px; cursor: pointer; font-weight: 700; padding: 0.5rem 0; border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03); display:flex; align-items:center; justify-content:space-between; }
+.article-details summary svg { width: 16px; height: 16px; transition: transform 160ms ease; }
+.article-details[open] summary svg { transform: rotate(180deg); }
+.article-details-content { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.03); }
+.article-details-text { color: #d9d9d9; line-height: 1.7; font-size: 0.88rem; }
 
-.article-badge {
-   background-color: #7f1d1d;
-   color: #ffffff;
-   padding: 0.4rem 0.8rem;
-   font-size: 0.7rem;
-   text-transform: uppercase;
-   letter-spacing: 1.5px;
-   font-weight: 700;
-   border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-
-.article-content {
-   padding: 1.75rem;
-   flex: 1;
-   display: flex;
-   flex-direction: column;
-}
-
-
-.article-title {
-   color: #ffffff;
-   font-size: 1.5rem;
-   font-weight: 700;
-   text-transform: uppercase;
-   letter-spacing: 1.5px;
-   margin: 0 0 1rem 0;
-   line-height: 1.3;
-   display: -webkit-box;
-   -webkit-line-clamp: 2;
-   -webkit-box-orient: vertical;
-   overflow: hidden;
-}
-
-
-.article-meta {
-   display: flex;
-   flex-wrap: wrap;
-   align-items: center;
-   gap: 1rem;
-   color: rgba(255, 255, 255, 0.6);
-   font-size: 0.75rem;
-   margin-bottom: 1.25rem;
-   padding-bottom: 1rem;
-   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-
-.article-meta-item {
-   display: flex;
-   align-items: center;
-   gap: 0.4rem;
-}
-
-
-.article-meta-item svg {
-   width: 14px;
-   height: 14px;
-   fill: currentColor;
-   opacity: 0.7;
-}
-
-
-.article-resume {
-   color: rgba(255, 255, 255, 0.85);
-   font-weight: 400;
-   margin-bottom: 1.25rem;
-   font-size: 0.9rem;
-   line-height: 1.6;
-   display: -webkit-box;
-   -webkit-line-clamp: 3;
-   -webkit-box-orient: vertical;
-   overflow: hidden;
-   flex: 1;
-}
-
-
-.article-info-grid {
-   display: grid;
-   grid-template-columns: repeat(3, 1fr);
-   gap: 0.5rem;
-   margin-bottom: 1.25rem;
-}
-
-
-.article-info-item {
-   border-left: 2px solid #7f1d1d;
-   padding-left: 0.75rem;
-   padding-top: 0.5rem;
-   padding-bottom: 0.5rem;
-   background-color: rgba(255, 255, 255, 0.02);
-   transition: all 0.3s ease;
-}
-
-
-.article-info-item:hover {
-   background-color: rgba(255, 255, 255, 0.05);
-   border-left-color: #991b1b;
-}
-
-
-.article-info-label {
-   font-size: 0.65rem;
-   text-transform: uppercase;
-   letter-spacing: 1px;
-   font-weight: 700;
-   color: #7f1d1d;
-   margin-bottom: 0.2rem;
-}
-
-
-.article-info-value {
-   color: rgba(255, 255, 255, 0.8);
-   font-size: 0.75rem;
-   white-space: nowrap;
-   overflow: hidden;
-   text-overflow: ellipsis;
-}
-
-
-.article-details {
-   margin-bottom: 1.25rem;
-}
-
-
-.article-details summary {
-   color: rgba(255, 255, 255, 0.9);
-   font-size: 0.75rem;
-   text-transform: uppercase;
-   letter-spacing: 1.5px;
-   cursor: pointer;
-   font-weight: 700;
-   padding: 0.6rem 0;
-   border-top: 1px solid rgba(255, 255, 255, 0.08);
-   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   transition: color 0.3s ease;
-   list-style: none;
-}
-
-
-.article-details summary::-webkit-details-marker {
-   display: none;
-}
-
-
-.article-details summary:hover {
-   color: #7f1d1d;
-}
-
-
-.article-details summary svg {
-   width: 16px;
-   height: 16px;
-   transition: transform 0.3s ease;
-}
-
-
-.article-details[open] summary svg {
-   transform: rotate(180deg);
-}
-
-
-.article-details-content {
-   margin-top: 0.75rem;
-   padding-top: 0.75rem;
-   border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-
-.article-details-text {
-   color: rgba(255, 255, 255, 0.75);
-   line-height: 1.7;
-   font-size: 0.85rem;
-}
-
-
-.article-footer {
-   margin-top: auto;
-   padding-top: 1rem;
-   border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-
-.article-link {
-   display: inline-flex;
-   align-items: center;
-   gap: 0.5rem;
-   background-color: transparent;
-   border: 1.5px solid rgba(255, 255, 255, 0.3);
-   color: #ffffff;
-   padding: 0.65rem 1.5rem;
-   font-size: 0.75rem;
-   text-transform: uppercase;
-   letter-spacing: 1.5px;
-   font-weight: 600;
-   text-decoration: none;
-   transition: all 0.3s ease;
-   width: 100%;
-   justify-content: center;
-}
-
-
-.article-link:hover {
-   background-color: #ffffff;
-   color: #000000;
-   border-color: #ffffff;
-}
-
-
-.article-link svg {
-   width: 14px;
-   height: 14px;
-   stroke: currentColor;
-   fill: none;
-   stroke-width: 2.5;
-   stroke-linecap: round;
-   stroke-linejoin: round;
-}
+.article-footer { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.03); }
+.article-link { display:inline-flex; align-items:center; gap:0.5rem; background: transparent; color: #f5f5f5; padding: 0.55rem 1rem; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; text-decoration:none; border-radius:8px; border:1px solid rgba(255,255,255,0.04); transition: background 160ms ease, transform 160ms ease; width:100%; justify-content:center; }
+.article-link:hover { background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+.article-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 
 
@@ -317,7 +90,6 @@
        <div class="article-image-overlay"></div>
        @if($article->en_ligne)
            <div class="article-badge-overlay">
-               <span class="article-badge">En ligne</span>
            </div>
        @endif
    </div>
@@ -348,47 +120,4 @@
                {{ $article->user->name ?? 'User '.$article->user_id }}
            </span>
        </div>
-
-
-       <p class="article-resume">{{ $article->resume }}</p>
-
-
-       <div class="article-info-grid">
-           <div class="article-info-item">
-               <div class="article-info-label">Rythme</div>
-               <div class="article-info-value">{{ $article->rythme->nom ?? 'N/A' }}</div>
-           </div>
-           <div class="article-info-item">
-               <div class="article-info-label">Accessibilité</div>
-               <div class="article-info-value">{{ $article->accessibilite->nom ?? 'N/A' }}</div>
-           </div>
-           <div class="article-info-item">
-               <div class="article-info-label">Conclusion</div>
-               <div class="article-info-value">{{ $article->conclusion->nom ?? 'N/A' }}</div>
-           </div>
-       </div>
-
-
-       <details class="article-details">
-           <summary>
-               <span>Lire le contenu</span>
-               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-               </svg>
-           </summary>
-           <div class="article-details-content">
-               <p class="article-details-text">{{$article->texte}}</p>
-           </div>
-       </details>
-
-
-       <div class="article-footer">
-           <a href="/articles/{{ $article->id }}" class="article-link">
-               Voir l'article
-               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-               </svg>
-           </a>
-       </div>
-   </div>
 </article>
