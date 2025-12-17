@@ -16,7 +16,17 @@
     <p><strong>{{ $article->resume }}</strong></p>
 
     <ul>
-        <li>Rythme : {{ $article->rythme->texte ?? 'N/A' }}</li>
+
+
+
+
+
+        @if($article->rythme)
+            <a href="{{ route('articles.rythme', ['id' => $article->rythme_id]) }}">
+            <li>Rythme : {{ $article->rythme->texte ?? 'N/A' }}</li>
+            </a>
+
+        @endif
         <li>Accessibilité : {{ $article->accessibilite->texte ?? 'N/A' }}</li>
         <li>Conclusion : {{ $article->conclusion->texte ?? 'N/A' }}</li>
     </ul>
