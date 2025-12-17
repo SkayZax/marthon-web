@@ -1,5 +1,7 @@
 @extends('layout.app')
 
+@section('title', 'Mon profil')
+
 @section('contenu')
 
     <h1>Mon profil</h1>

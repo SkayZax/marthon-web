@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>{{ isset($title) ? $title : "Page en cours" }}</title>
+    <title>@yield('title', 'Page en cours') | Larsen_</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
