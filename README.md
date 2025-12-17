@@ -1,4 +1,4 @@
-## Blog sur la musique tests
+## Blog sur la musique
 
 Groupe test but25_groupe13
 
