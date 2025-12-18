@@ -12,7 +12,11 @@ class UserController extends Controller
         // Charger toutes les relations importantes
         $user = User::with([
             'mesArticles',   // articles écrits
-            'likes',         // articles qu'il aime
+            'likes' => function ($query) {
+        // Articles en cours de rédaction
+        $query->where('en_ligne', true);
+
+    }, // articles qu'il aime
             'suivis',        // utilisateurs suivis
             'suiveurs'       // utilisateurs qui le suivent
         ])->find($iduser);
