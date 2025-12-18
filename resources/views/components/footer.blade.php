@@ -29,7 +29,7 @@
                 <h3>Compte</h3>
                 <ul>
                     @auth
-                        <li><a href="#">Profil</a></li>
+                        <li><a href="{{ route('profile.show') }}">Profil</a></li>
                         <li>
                             <a href="#"
                                onclick="event.preventDefault(); document.getElementById('logout-form-footer').submit();">

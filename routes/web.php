@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AvisArticleController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
@@ -54,7 +55,9 @@ Route::get('/articles/rythme/{id}', [ArticleController::class, 'showRythme'])
     ->name("articles.rythme");
 Route::post('/articles/{id}/like', [ArticleController::class, 'handleLike'])->name('articles.like');
 
-
+Route::post('/articles/{id}/avis', [AvisArticleController::class, 'store'])
+    ->middleware('auth')
+    ->name('articles.avis.store');
 // --------------------
 // PAGES LOGIN/REGISTER
 // --------------------
