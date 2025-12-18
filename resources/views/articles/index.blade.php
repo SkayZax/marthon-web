@@ -197,20 +197,168 @@
    opacity: 0.7;
    cursor: wait;
 }
+
+.filters-form {
+   margin-bottom: 4rem;
+   padding: 2rem;
+   background-color: #0b0b0b;
+   border: 1px solid rgba(255,255,255,0.05);
+   border-radius: 16px;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 1.5rem;
+   align-items: flex-end;
+   animation: fadeInDown 0.8s ease;
+   position: relative;
+   overflow: hidden;
+}
+
+.filters-form::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   height: 2px;
+   background: linear-gradient(90deg, #7f1d1d, transparent);
+   opacity: 0.6;
+}
+
+.filter-group {
+   flex: 1;
+   min-width: 200px;
+   display: flex;
+   flex-direction: column;
+   gap: 0.5rem;
+}
+
+.filter-group label {
+   color: rgba(255,255,255,0.7);
+   font-size: 0.75rem;
+   text-transform: uppercase;
+   letter-spacing: 1.5px;
+   font-weight: 600;
+   font-family: 'Roboto', sans-serif;
+}
+
+.filter-group input,
+.filter-group select {
+   background-color: #000000;
+   border: 1px solid rgba(255,255,255,0.1);
+   color: #ffffff;
+   padding: 0.875rem 1.25rem;
+   font-size: 0.9rem;
+   font-family: 'Roboto', sans-serif;
+   border-radius: 8px;
+   transition: all 0.3s ease;
+   width: 100%;
+}
+
+.filter-group input::placeholder {
+   color: rgba(255,255,255,0.4);
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+   outline: none;
+   border-color: #7f1d1d;
+   box-shadow: 0 0 0 2px rgba(127, 29, 29, 0.2);
+   background-color: #0a0a0a;
+}
+
+.filter-group input:hover,
+.filter-group select:hover {
+   border-color: rgba(255,255,255,0.15);
+   background-color: #0a0a0a;
+}
+
+.filter-group select {
+   cursor: pointer;
+   appearance: none;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+   background-repeat: no-repeat;
+   background-position: right 1rem center;
+   padding-right: 2.5rem;
+}
+
+.filter-group select option {
+   background-color: #0b0b0b;
+   color: #ffffff;
+   padding: 0.5rem;
+}
+
+.filter-submit-btn {
+   background-color: #7f1d1d;
+   border: 1px solid #7f1d1d;
+   color: #ffffff;
+   padding: 0.875rem 2rem;
+   font-size: 0.9rem;
+   text-transform: uppercase;
+   letter-spacing: 2px;
+   font-weight: 600;
+   font-family: 'Roboto', sans-serif;
+   cursor: pointer;
+   border-radius: 8px;
+   transition: all 0.3s ease;
+   position: relative;
+   overflow: hidden;
+   white-space: nowrap;
+}
+
+.filter-submit-btn::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: -100%;
+   width: 100%;
+   height: 100%;
+   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+   transition: left 0.5s ease;
+}
+
+.filter-submit-btn:hover::before {
+   left: 100%;
+}
+
+.filter-submit-btn:hover {
+   background-color: #9a2525;
+   border-color: #9a2525;
+   transform: translateY(-2px);
+   box-shadow: 0 8px 24px rgba(127, 29, 29, 0.4);
+}
+
+.filter-submit-btn:active {
+   transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+   .filters-form {
+      flex-direction: column;
+      gap: 1.25rem;
+   }
+   
+   .filter-group {
+      min-width: 100%;
+   }
+   
+   .filter-submit-btn {
+      width: 100%;
+   }
+}
 </style>
 
 <div class="articles-container">
     <div class="articles-wrapper">
 
-        {{-- Formulaire de recherche et filtres --}}
-        <form method="GET" action="{{ route('articles.index') }}" class="mb-8 flex flex-col md:flex-row gap-4 items-start md:items-end">
-            <div>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Rechercher un article..."
-                       class="px-4 py-2 rounded-md border border-gray-300">
+        <form method="GET" action="{{ route('articles.index') }}" class="filters-form">
+            <div class="filter-group">
+                <label for="search">Recherche</label>
+                <input type="text" id="search" name="search" value="{{ request('search') }}" placeholder="Rechercher un article...">
             </div>
 
-            <div>
-                <select name="rythme_id" class="px-4 py-2 rounded-md border border-gray-300">
+            <div class="filter-group">
+                <label for="rythme_id">Rythme</label>
+                <select id="rythme_id" name="rythme_id">
                     <option value="">Tous les rythmes</option>
                     @foreach($rythmes as $rythme)
                         <option value="{{ $rythme->id }}" @selected(request('rythme_id') == $rythme->id)>{{ $rythme->texte }}</option>
@@ -218,8 +366,9 @@
                 </select>
             </div>
 
-            <div>
-                <select name="accessibilite_id" class="px-4 py-2 rounded-md border border-gray-300">
+            <div class="filter-group">
+                <label for="accessibilite_id">Accessibilité</label>
+                <select id="accessibilite_id" name="accessibilite_id">
                     <option value="">Toutes les accessibilités</option>
                     @foreach($accessibilites as $accessibilite)
                         <option value="{{ $accessibilite->id }}" @selected(request('accessibilite_id') == $accessibilite->id)>{{ $accessibilite->texte }}</option>
@@ -227,8 +376,9 @@
                 </select>
             </div>
 
-            <div>
-                <select name="conclusion_id" class="px-4 py-2 rounded-md border border-gray-300">
+            <div class="filter-group">
+                <label for="conclusion_id">Conclusion</label>
+                <select id="conclusion_id" name="conclusion_id">
                     <option value="">Toutes les conclusions</option>
                     @foreach($conclusions as $conclusion)
                         <option value="{{ $conclusion->id }}" @selected(request('conclusion_id') == $conclusion->id)>{{ $conclusion->texte }}</option>
@@ -236,9 +386,7 @@
                 </select>
             </div>
 
-            <div>
-                <button type="submit" class="load-more-btn">Filtrer</button>
-            </div>
+            <button type="submit" class="filter-submit-btn">FILTRER</button>
         </form>
 
         @if(count($articles) > 0)

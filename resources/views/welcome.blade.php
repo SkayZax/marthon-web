@@ -85,17 +85,14 @@
 
 
 .articles-title {
-   color: #ffffff;
+   color: #7f1d1d;
    font-size: 3.5rem;
    font-weight: 900;
    font-family: 'Zaza', sans-serif;
    text-transform: uppercase;
    letter-spacing: 5px;
    margin-bottom: 1.5rem;
-   background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.8) 100%);
-   -webkit-background-clip: text;
-   -webkit-text-fill-color: transparent;
-   background-clip: text;
+   text-shadow: 0 0 20px rgba(127, 29, 29, 0.5), 0 4px 8px rgba(0, 0, 0, 0.8);
 }
 
 
