@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 
@@ -63,16 +64,17 @@ Route::get('/register', function () {
 
 
 // -----------------
+// PAGES USER
+// -----------------
+Route::get('/home/{iduser}', [UserController::class, 'show']);
+
+
+// -----------------
 // PAGES STATIQUES
 // -----------------
 
 // Page de l'accueil
 Route::get('/', [ArticleController::class, 'index'])->name('accueil');
-
-// Page personnel de l'utilisateur
-Route::get('/home', function () {
-    return view('home');
-})->name("home");
 
 // Page de contact
 Route::get('/contact', function () {
