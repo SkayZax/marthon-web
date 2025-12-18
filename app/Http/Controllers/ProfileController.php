@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -22,14 +23,27 @@ class ProfileController extends Controller
             'mesArticles' => function ($query) {
                 // Articles en cours de rédaction
                 $query->where('en_ligne', false);
+
             },
+
         ]);
+
+        $articlesPublies = Article::where('user_id', $user->id)
+            ->where('en_ligne', true)
+            ->with(['rythme', 'accessibilite', 'conclusion'])
+            ->orderByDesc('created_at')
+            ->get();
+
+
+
+
 
         return view('profile.show', [
             'user' => $user,
             'articlesEnCours' => $user->mesArticles,
             'articlesLikes' => $user->likes,
             'suivis' => $user->suivis,
+            'articlesPublies' => $articlesPublies,
         ]);
     }
 
@@ -39,6 +53,7 @@ class ProfileController extends Controller
             'user' => auth()->user(),
         ]);
     }
+
 
     public function update(Request $request)
     {

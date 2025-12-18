@@ -36,7 +36,10 @@
         <div class="section-divider"></div>
         <div class="section-list">
         @forelse($suivis as $suivi)
-            <div class="item">{{ $suivi->name }}</div>
+                <a href="{{ route('home', $suivi->id) }}">
+                    <div class="item">{{ $suivi->name }}</div>
+                </a>
+
         @empty
             <p class="empty">Aucun suivi</p>
         @endforelse
@@ -84,6 +87,18 @@
         @endforelse
         </div>
     </section>
+        <section class="Mes Articles en lignes">
+            <h3 class="section-title">Mes articles</h3>
+            <div class="section-divider"></div>
+            <div class="section-list">
+                @forelse( $articlesPublies as  $article)
+                    <x-article.article-card :article="$article" :imageIndex="min($loop->iteration, 15)" />
+                @empty
+                    <p class="empty">Aucun article créé</p>
+                @endforelse
+            </div>
+        </section>
+
 
     <svg class="page-scribble page-scribble-top" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 12" preserveAspectRatio="none">
         <path d="M0,6 C15,0 30,12 45,2 C60,10 75,1 90,11 C105,0 120,12 135,3 C150,9 165,1 180,10 C195,2 210,11 225,0 C240,12 255,1 270,10 C285,3 300,9 315,1 C330,11 345,2 360,10 C375,0 390,12 405,3 C420,9 435,1 450,11 C465,0 480,12 495,2 C510,10 525,1 540,11 C555,0 570,12 585,3 C600,9 615,1 630,10 C645,2 660,11 675,0 C690,12 705,1 720,10 C735,3 750,9 765,1 C780,11 795,2 810,10 C825,0 840,12 855,3 C870,9 885,1 900,11 C915,0 930,12 945,2 C960,10 975,1 990,11 C1005,0 1020,12 1035,3 C1050,9 1065,1 1080,10 C1095,2 1110,11 1125,0 C1140,12 1155,1 1170,10 C1185,3 1200,9 1215,1 C1230,11 1245,2 1260,10 C1275,0 1290,12 1305,3 C1320,9 1335,1 1350,11 C1365,0 1380,12 1395,2 C1410,10 1425,1 1440,11 C1455,0 1470,12 1485,3 C1500,9 1515,1 1530,10 C1545,2 1560,11 1575,0 C1590,12 1605,1 1620,10 C1635,3 1650,9 1665,1 C1680,11 1695,2 1710,10 C1725,0 1740,12 1755,3 C1770,9 1785,1 1800,11 C1815,0 1830,12 1845,2 C1860,10 1875,1 1890,11 C1905,0 1920,12 1935,3 C1950,9 1965,1 1980,10 L2000,6"
