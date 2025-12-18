@@ -9,14 +9,12 @@ class UserController extends Controller
 {
     public function show($iduser)
     {
-        $user = User::find($iduser);
+        $user = User::with(['suivis', 'suiveurs'])->find($iduser);
 
-        // Si l'utilisateur n'existe pas, redirige vers l'utilisateur connecté
         if (!$user && auth()->check()) {
             return redirect()->route('home', ['iduser' => auth()->id()]);
         }
 
-        // Si pas d'utilisateur connecté non plus, renvoie 404
         if (!$user) {
             abort(404);
         }

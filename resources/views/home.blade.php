@@ -9,4 +9,27 @@
 
     <p>Email : {{ $user->email }}</p>
     <p>Articles publiés : {{ $user->mesArticles->count() }}</p>
+
+    @auth
+        @if(auth()->id() !== $user->id)
+            <form action="{{ route('user.follow', $user->id) }}" method="POST">
+                @csrf
+
+                @if(auth()->user()->suivis->contains($user->id))
+                    <button class="btn btn-secondary">
+                        Ne plus suivre
+                    </button>
+                @else
+                    <button class="btn btn-primary">
+                        Suivre
+                    </button>
+                @endif
+            </form>
+        @endif
+    @endauth
+
+    <p>
+        {{ $user->suivis->count() }} suivis ·
+        {{ $user->suiveurs->count() }} abonnés
+    </p>
 @endsection
