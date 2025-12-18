@@ -99,7 +99,7 @@
                 {{-- Utilisateur non connecté --}}
                 <x-bouton
                         onclick="window.location='{{ route('login') }}'"
-                        class="signup-btn"
+                        class="register-btn"
                 >
                     Connexion
                 </x-bouton>
