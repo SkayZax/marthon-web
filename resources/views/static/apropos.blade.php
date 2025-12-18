@@ -316,6 +316,8 @@
    background: rgba(11, 11, 11, 0.6);
    border-radius: 16px;
    border: 1px solid rgba(127, 29, 29, 0.3);
+    letter-spacing: 5px;
+
 }
 
 .apropos-quote-text::before {
