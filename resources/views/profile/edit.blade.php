@@ -8,9 +8,34 @@
         <p style="color: green;">{{ session('success') }}</p>
     @endif
 
-    <form method="POST" action="{{ route('profile.update') }}">
+    <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data">
         @csrf
         @method('PUT')
+
+        {{-- Avatar --}}
+        <div>
+            <label for="avatar">Avatar</label><br>
+            <input type="file" name="avatar" id="avatar" accept="image/*">
+            @if($user->avatar)
+                <div style="margin-top: 0.5em;">
+                    @php
+                        if ($user->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists($user->avatar)) {
+                            $avatarUrl = asset('storage/' . $user->avatar);
+                        } else {
+                            $avatarUrl = asset('images/no-profile-picture.png');
+                        }
+                    @endphp
+
+                    <img src="{{ $avatarUrl }}"
+                         alt="Avatar"
+                         width="80"
+                         height="80"
+                         style="border-radius:50%;">
+
+                </div>
+            @endif
+            @error('avatar')<p style="color:red">{{ $message }}</p>@enderror
+        </div>
 
         {{-- Nom --}}
         <div>
