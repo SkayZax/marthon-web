@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -45,25 +46,46 @@ class ProfileController extends Controller
 
         $validated = $request->validate([
             'name' => ['required','string','max:255'],
-            'email' => ['required','email','max:255','unique:users,email,'.$user->id],
+            'email' => ['required','email','max:255','unique:users,email,' . $user->id],
             'password' => ['nullable','string','min:8','confirmed'],
-            'current_password' => ['required_if:email,'.$user->email.'|required_if:password,', 'nullable', 'current_password'],
+            'current_password' => ['nullable','current_password'],
+            'avatar' => ['nullable','image','max:2048'],
         ]);
 
-        if (($request->email !== $user->email || !empty($request->password)) && !Hash::check($request->current_password, $user->password)) {
-            return redirect()->back()->withErrors(['current_password' => 'Mot de passe actuel incorrect'])->withInput();
+        // Sécurité : mot de passe actuel requis si email ou mdp changé
+        if (
+            ($request->email !== $user->email || !empty($request->password))
+            && !Hash::check($request->current_password, $user->password)
+        ) {
+            return back()
+                ->withErrors(['current_password' => 'Mot de passe actuel incorrect'])
+                ->withInput();
+        }
+
+        // Upload avatar
+        if ($request->hasFile('avatar')) {
+
+            // (optionnel) supprimer l’ancien
+            if ($user->avatar) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $user->avatar = $path; // 👈 chemin RELATIF UNIQUEMENT
         }
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
 
-        if(!empty($validated['password'])){
+        if (!empty($validated['password'])) {
             $user->password = bcrypt($validated['password']);
         }
 
         $user->save();
 
-        return redirect()->route('profile.show')->with('success', 'Profil mis à jour avec succès');
+        return redirect()
+            ->route('profile.show')
+            ->with('success', 'Profil mis à jour avec succès');
     }
 
     public function destroy(Request $request)

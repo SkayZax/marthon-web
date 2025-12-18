@@ -1,11 +1,29 @@
 @extends('layout.app')
 
+@section('title', 'Mon profil')
+
 @section('contenu')
 
 <div class="profile-page">
 
-    <h1 class="profile-title">Mon profil</h1>
-    <div class="articles-divider"></div>
+    {{-- Infos utilisateur --}}
+    <section>
+        @php
+            use Illuminate\Support\Facades\Auth;
+
+            $avatarUrl = (Auth::user()->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists(Auth::user()->avatar))
+                ? asset('storage/' . Auth::user()->avatar)
+                : asset('images/no-profile-picture.png');
+        @endphp
+
+        <section>
+            <h2>Avatar</h2>
+            <img src="{{ $avatarUrl }}"
+                 alt="Avatar de {{ $user->name }}"
+                 style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid #161616;">
+        </section>
+        <h2>{{ $user->name }}</h2>
+        <p>Email : {{ $user->email }}</p>
 
     <section class="user-info">
         <h2 class="user-name-profil">@ {{ $user->name }}</h2>
@@ -32,7 +50,29 @@
         <div class="section-divider"></div>
         <div class="section-list">
         @forelse($articlesEnCours as $article)
-            <div class="item"><strong>{{ $article->titre }}</strong> <small class="small">(brouillon)</small></div>
+            <div style="margin-bottom: 10px;">
+                <strong>{{ $article->titre }}</strong>
+                <small>
+                    ({{ $article->en_ligne ? 'en ligne' : 'brouillon' }})
+                </small>
+
+                <form action="{{ route('articles.toggle', $article->id) }}" method="POST" style="display:inline;">
+                    @csrf
+                    @method('PUT')
+                    <x-bouton
+                            type="submit"
+                            :variant="$article->en_ligne ? 'secondary' : 'primary'"
+                    >
+                        {{ $article->en_ligne ? 'Désactiver' : 'Mettre en ligne' }}
+                    </x-bouton>
+                </form>
+
+                <a href="{{ route('articles.edit', $article->id) }}">
+                    <x-bouton variant="secondary">
+                        Modifier
+                    </x-bouton>
+                </a>
+            </div>
         @empty
             <p class="empty">Aucun article en cours</p>
         @endforelse

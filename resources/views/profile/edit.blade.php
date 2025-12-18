@@ -1,5 +1,7 @@
 @extends('layout.app')
 
+@section('title', 'Modifier mon profil')
+
 @section('contenu')
 
 <div class="edit-page">
@@ -9,14 +11,40 @@
         <p class="flash-success">{{ session('success') }}</p>
     @endif
 
-    <form class="edit-form" method="POST" action="{{ route('profile.update') }}">
+    <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
-        <div class="form-row">
-            <label for="name" class="form-label">Nom</label>
-            <input class="form-input" type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required>
-            @error('name')<p class="form-error">{{ $message }}</p>@enderror
+        {{-- Avatar --}}
+        <div>
+            <label for="avatar">Avatar</label><br>
+            <input type="file" name="avatar" id="avatar" accept="image/*">
+            @if($user->avatar)
+                <div style="margin-top: 0.5em;">
+                    @php
+                        if ($user->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists($user->avatar)) {
+                            $avatarUrl = asset('storage/' . $user->avatar);
+                        } else {
+                            $avatarUrl = asset('images/no-profile-picture.png');
+                        }
+                    @endphp
+
+                    <img src="{{ $avatarUrl }}"
+                         alt="Avatar"
+                         width="80"
+                         height="80"
+                         style="border-radius:50%;">
+
+                </div>
+            @endif
+            @error('avatar')<p style="color:red">{{ $message }}</p>@enderror
+        </div>
+
+        {{-- Nom --}}
+        <div>
+            <label for="name">Nom</label><br>
+            <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required>
+            @error('name')<p style="color:red">{{ $message }}</p>@enderror
         </div>
 
         <div class="form-row">

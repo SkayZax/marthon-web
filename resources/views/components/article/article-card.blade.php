@@ -1,13 +1,18 @@
-@props(['article'])
+@props(['article', 'imageIndex' => null])
 
 
 <style>
+.article-card-wrapper {
+   position: relative;
+   margin-bottom: 1.25rem;
+   overflow: visible;
+}
+
 .article-card {
     font-family: 'Roboto', sans-serif;
    background-color: #0b0b0b;
    border-radius: 16px;
    border: 1px solid rgba(255,255,255,0.05);
-   margin-bottom: 1.25rem;
    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
    overflow: hidden;
    position: relative;
@@ -42,6 +47,132 @@
 
 .article-card:hover::before {
    opacity: 1;
+}
+
+.article-spike {
+   position: absolute;
+   background-color: #7f1d1d;
+   z-index: 0;
+   opacity: 0;
+   transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+   pointer-events: none;
+   filter: drop-shadow(0 4px 8px rgba(127, 29, 29, 0.4));
+}
+
+.article-card-wrapper:hover .article-spike {
+   opacity: 0.8;
+}
+
+.article-spike-top-left {
+   top: -15px;
+   left: 20px;
+   width: 30px;
+   height: 30px;
+   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+   transform: translateY(-20px) rotate(-45deg);
+}
+
+.article-spike-top-right {
+   top: -15px;
+   right: 20px;
+   width: 30px;
+   height: 30px;
+   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+   transform: translateY(-20px) rotate(45deg);
+}
+
+.article-spike-bottom-left {
+   bottom: -15px;
+   left: 30px;
+   width: 30px;
+   height: 30px;
+   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+   transform: translateY(20px) rotate(135deg);
+}
+
+.article-spike-bottom-right {
+   bottom: -15px;
+   right: 30px;
+   width: 30px;
+   height: 30px;
+   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+   transform: translateY(20px) rotate(-135deg);
+}
+
+.article-spike-left-top {
+   left: -15px;
+   top: 25%;
+   width: 30px;
+   height: 30px;
+   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+   transform: translateX(-20px) rotate(90deg);
+}
+
+.article-spike-left-bottom {
+   left: -15px;
+   bottom: 25%;
+   width: 30px;
+   height: 30px;
+   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+   transform: translateX(-20px) rotate(90deg);
+}
+
+.article-spike-right-top {
+   right: -15px;
+   top: 25%;
+   width: 30px;
+   height: 30px;
+   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+   transform: translateX(20px) rotate(-90deg);
+}
+
+.article-spike-right-bottom {
+   right: -15px;
+   bottom: 25%;
+   width: 30px;
+   height: 30px;
+   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+   transform: translateX(20px) rotate(-90deg);
+}
+
+.article-card-wrapper:hover .article-spike-top-left {
+   transform: translateY(0) rotate(-45deg);
+   transition-delay: 0.1s;
+}
+
+.article-card-wrapper:hover .article-spike-top-right {
+   transform: translateY(0) rotate(45deg);
+   transition-delay: 0.15s;
+}
+
+.article-card-wrapper:hover .article-spike-bottom-left {
+   transform: translateY(0) rotate(135deg);
+   transition-delay: 0.2s;
+}
+
+.article-card-wrapper:hover .article-spike-bottom-right {
+   transform: translateY(0) rotate(-135deg);
+   transition-delay: 0.25s;
+}
+
+.article-card-wrapper:hover .article-spike-left-top {
+   transform: translateX(0) rotate(90deg);
+   transition-delay: 0.1s;
+}
+
+.article-card-wrapper:hover .article-spike-left-bottom {
+   transform: translateX(0) rotate(90deg);
+   transition-delay: 0.3s;
+}
+
+.article-card-wrapper:hover .article-spike-right-top {
+   transform: translateX(0) rotate(-90deg);
+   transition-delay: 0.2s;
+}
+
+.article-card-wrapper:hover .article-spike-right-bottom {
+   transform: translateX(0) rotate(-90deg);
+   transition-delay: 0.35s;
 }
 
 
@@ -204,11 +335,11 @@
 
 
 .article-info-grid {
-   display: grid;
-   grid-template-columns: repeat(3, 1fr);
-   gap: 0.6rem;
-   margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
 }
+
 
 
 @media (max-width: 520px) {
@@ -326,12 +457,29 @@
    fill: none;
    stroke-width: 2;
 }
+.article-card:hover .article-badge-overlay {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+}
+
 </style>
 
 
-<article class="article-card">
+<div class="article-card-wrapper">
+   <div class="article-spike article-spike-top-left"></div>
+   <div class="article-spike article-spike-top-right"></div>
+   <div class="article-spike article-spike-bottom-left"></div>
+   <div class="article-spike article-spike-bottom-right"></div>
+   <div class="article-spike article-spike-left-top"></div>
+   <div class="article-spike article-spike-left-bottom"></div>
+   <div class="article-spike article-spike-right-top"></div>
+   <div class="article-spike article-spike-right-bottom"></div>
+   <article class="article-card">
    <div class="article-image-wrapper">
-       @if($article->image)
+       @if($imageIndex && $imageIndex <= 15)
+           <img src="{{ asset('images/article' . $imageIndex . '.png') }}" alt="{{ $article->titre }}">
+       @elseif($article->image)
            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
        @else
            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Pas d'image</div>
@@ -402,4 +550,5 @@
            </div>
        </div>
    </div>
-</article>
+   </article>
+</div>
