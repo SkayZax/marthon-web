@@ -13,7 +13,9 @@
 <body>
 <x-header/>
 <main>
-    <!-- ALERT -->
+
+
+    <div class="article-page">
     @if ($errors->any())
         @foreach ($errors->all() as $error)
             <x-alert-box type="error">
@@ -27,6 +29,7 @@
             {{ session('success') }}
         </x-alert-box><br>
     @endif
+    </div>
 
     @yield("contenu")
 </main>
@@ -43,5 +46,17 @@
     main {
         position: relative;
         z-index: 1;
+    }
+    .article-page {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        background-color: transparent;
+        padding: 1.5rem 0.75rem;
+        position: absolute;
+        z-index: 1000;
+        flex-direction: column;
+        gap: 10px;
     }
 </style>
