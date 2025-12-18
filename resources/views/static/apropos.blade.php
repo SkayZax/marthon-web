@@ -350,6 +350,160 @@
    letter-spacing: 2px;
    font-family: 'Roboto', sans-serif;
 }
+.apropos-card2 {
+    grid-column: 1 / -1;
+    background-color: #0b0b0b;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    overflow: hidden;
+}
+
+.apropos-card2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #7f1d1d, transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 2;
+}
+
+.apropos-card2:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 24px 64px rgba(127, 29, 29, 0.3), 0 0 0 1px rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.12);
+}
+
+.apropos-card2:hover::before {
+    opacity: 1;
+}
+
+.apropos-card2 h2 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    border-bottom: 2px solid rgba(127, 29, 29, 0.3);
+    padding-bottom: 0.75rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    position: relative;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.apropos-card2 h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: #7f1d1d;
+    box-shadow: 0 0 10px rgba(127, 29, 29, 0.8);
+}
+
+.apropos-card2 p {
+    margin-bottom: 1.5rem;
+    color: rgba(255,255,255,0.9);
+    font-size: 1rem;
+    line-height: 1.8;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.apropos-card2 .clash {
+    font-weight: bold;
+    color: #7f1d1d;
+    text-shadow: 0 0 5px rgba(127, 29, 29, 0.5);
+}
+
+.apropos-card2 ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+    list-style: none;
+    padding: 0;
+}
+
+.apropos-card2 ul li {
+    margin-bottom: 0.75rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.apropos-card2 ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #7f1d1d;
+    font-weight: bold;
+}
+
+.apropos-card2 .note {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+    border-left: 2px solid #7f1d1d;
+    padding-left: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    background: rgba(127, 29, 29, 0.05);
+    border-radius: 4px;
+}
+.apropos-card2 .team-columns {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 colonne par défaut sur mobile */
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.apropos-card2 .team-column h3 {
+    color: #7f1d1d;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+.apropos-card2 .team-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.apropos-card2 .team-column ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.apropos-card2 .team-column ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #7f1d1d;
+    font-weight: bold;
+}
+
+/* Pour les écrans larges : deux colonnes */
+@media (min-width: 768px) {
+    .apropos-card2 .team-columns {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
  </style>
 
 
@@ -418,6 +572,29 @@
                 Génération X. Pas de futur promis. Pas de glamour non plus. Juste la vérité, crue et sans fard.
             </p>
         </div>
+        <div class="apropos-card2">
+            <h2>Membres de l'équipe Hover-Kiffer</h2>
+            <div class="team-columns">
+                <div class="team-column">
+                    <h3>Back-end</h3>
+                    <ul>
+                        <li>Hugo Cossart</li>
+                        <li>Loick Davi</li>
+                        <li>Mathis Poirier</li>
+                    </ul>
+                </div>
+                <div class="team-column">
+                    <h3>Front-end</h3>
+                    <ul>
+                        <li>Clementine Jasiak</li>
+                        <li>Bylel Dehas</li>
+                        <li>Manon Drumez</li>
+                        <li>Nathan Roelofs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <div class="apropos-quote">
