@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>{{ isset($title) ? $title : "Page en cours" }}</title>
+    <title>@yield('title', 'Page en cours') | Larsen_</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -19,6 +19,12 @@
         @endforeach
     @endif
 
+    @if (session('success'))
+        <x-alert-box type="success">
+            {{ session('success') }}
+        </x-alert-box><br>
+    @endif
+
     @yield("contenu")
 </main>
 
@@ -29,5 +35,10 @@
 <style>
     body{
         background-color: #191919ff;
+        overflow-x: hidden;
+    }
+    main {
+        position: relative;
+        z-index: 1;
     }
 </style>

@@ -1,15 +1,53 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 
+// --------------
+// PAGES PROFILE
+// --------------
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 // --------------
 // PAGES ARTICLES
 // --------------
 
+Route::get('/articles/create', [ArticleController::class, 'create'])
+    ->middleware('auth')
+    ->name('articles.create');
+
+Route::get('/articles/{id}/edit', [ArticleController::class, 'edit'])
+    ->middleware('auth')
+    ->name('articles.edit');
+
+Route::middleware('auth')->group(function () {
+    Route::put('/articles/{id}/toggle', [ArticleController::class, 'toggleEnLigne'])
+        ->name('articles.toggle');
+});
+
+Route::put('/articles/{id}', [ArticleController::class, 'update'])
+    ->middleware('auth')
+    ->name('articles.update');
+
+Route::post('/articles', [ArticleController::class, 'store'])
+    ->middleware('auth')
+    ->name('articles.store');
+
 Route::get('/articles/{id}', [ArticleController::class, 'show'])
     ->name("articles.show");
+
+Route::get('/articles/rythme/{id}', [ArticleController::class, 'showRythme'])
+    ->name("articles.rythme");
+
 
 
 // --------------------
@@ -25,6 +63,13 @@ Route::get('/register', function () {
 })->name("register");
 
 
+// -----------------
+// PAGES USER
+// -----------------
+Route::get('/home/{iduser}', [UserController::class, 'show']);
+Route::get('/home', function () {
+    return redirect('/home/' . auth()->id());
+})->middleware('auth');
 
 
 // -----------------
@@ -33,11 +78,6 @@ Route::get('/register', function () {
 
 // Page de l'accueil
 Route::get('/', [ArticleController::class, 'index'])->name('accueil');
-
-// Page personnel de l'utilisateur
-Route::get('/home', function () {
-    return view('home');
-})->name("home");
 
 // Page de contact
 Route::get('/contact', function () {
