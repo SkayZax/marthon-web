@@ -9,18 +9,30 @@ class UserController extends Controller
 {
     public function show($iduser)
     {
-        $user = User::find($iduser);
+        // Charger toutes les relations importantes
+        $user = User::with([
+            'mesArticles',   // articles écrits
+            'likes',         // articles qu'il aime
+            'suivis',        // utilisateurs suivis
+            'suiveurs'       // utilisateurs qui le suivent
+        ])->find($iduser);
 
-        // Si l'utilisateur n'existe pas, redirige vers l'utilisateur connecté
         if (!$user && auth()->check()) {
             return redirect()->route('home', ['iduser' => auth()->id()]);
         }
 
-        // Si pas d'utilisateur connecté non plus, renvoie 404
         if (!$user) {
             abort(404);
         }
 
-        return view('home', compact('user'));
+        $estSuivi = auth()->check() ? auth()->user()->suivis->contains($user->id) : false;
+
+        // Récupère les rythmes préférés à partir des articles aimés
+        $rythmesPref = $user->likes->map(fn($article) => $article->rythme)->filter()->unique('id');
+
+        // Récupère les accessibilités préférées à partir des articles aimés
+        $accessibilitesPref = $user->likes->map(fn($article) => $article->accessibilite)->filter()->unique('id');
+
+        return view('home', compact('user', 'estSuivi', 'rythmesPref', 'accessibilitesPref'));
     }
 }

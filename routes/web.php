@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FollowController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WelcomeController;
@@ -69,6 +70,9 @@ Route::get('/register', function () {
 // -----------------
 // PAGES USER
 // -----------------
+Route::middleware('auth')->group(function () {
+    Route::post('/user/{id}/follow', [FollowController::class, 'toggle'])->name('user.follow');
+});
 Route::get('/home/{iduser}', [UserController::class, 'show'])->name('home');
 Route::get('/home', function () {
     return redirect('/home/' . auth()->id());
