@@ -335,11 +335,11 @@
 
 
 .article-info-grid {
-   display: grid;
-   grid-template-columns: repeat(3, 1fr);
-   gap: 0.6rem;
-   margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
 }
+
 
 
 @media (max-width: 520px) {
@@ -457,6 +457,12 @@
    fill: none;
    stroke-width: 2;
 }
+.article-card:hover .article-badge-overlay {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+}
+
 </style>
 
 
