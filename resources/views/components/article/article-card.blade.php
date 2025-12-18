@@ -521,11 +521,13 @@
                {{ $article->nb_vues }} vues
            </span>
            <span class="article-meta-item">
-               <svg fill="currentColor" viewBox="0 0 20 20">
-                   <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-               </svg>
-               {{ $article->user->name ?? 'User '.$article->user_id }}
-           </span>
+                <svg fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                </svg>
+                <a href="{{ url('home/'.$article->user_id) }}" class="hover:underline">
+                    {{ $article->user->name ?? 'User '.$article->user_id }}
+                </a>
+            </span>
        </div>
 
 
