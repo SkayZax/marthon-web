@@ -4,6 +4,7 @@
 
 @section('contenu')
 <style>
+    
 @font-face {
     font-family: 'Zaza';
     src: url('{{ asset("fonts/ZazaZipGongh-Regular.ttf") }}') format('truetype');
@@ -57,6 +58,7 @@
    padding: 0 2rem;
    position: relative;
    z-index: 1;
+
 }
 
 
@@ -85,7 +87,7 @@
 
 
 .articles-title {
-   color: #7f1d1d;
+   color: white;
    font-size: 3.5rem;
    font-weight: 900;
    font-family: 'Zaza', sans-serif;
@@ -302,7 +304,7 @@
             
               <div class="articles-grid">
                   @foreach($topTendances as $index => $article)
-                      <x-article.article-card :article="$article" :imageIndex="min($index + 1, 15)" />
+                      <x-article.article-card :article="$article" :imageIndex="$index" />
                   @endforeach
               </div>
           </div>
@@ -317,7 +319,7 @@
             
               <div class="articles-grid">
                   @foreach($recentArticles as $index => $article)
-                      <x-article.article-card :article="$article" :imageIndex="min($index + 4, 15)" />
+                      <x-article.article-card :article="$article" :imageIndex="$index" />
                   @endforeach
               </div>
           </div>

@@ -1,6 +1,6 @@
 @extends("layout.app")
 
-@section('title', 'Larsen_')
+@section('title', 'Articles')
 
 @section('contenu')
 <style>
@@ -397,7 +397,7 @@
 
             <div class="articles-grid" id="articles-grid">
                 @foreach($articles as $index => $article)
-                    <x-article.article-card :article="$article" :imageIndex="min($index + 1, 15)" />
+                    <x-article.article-card :article="$article" :imageIndex="$index" />
                 @endforeach
             </div>
 

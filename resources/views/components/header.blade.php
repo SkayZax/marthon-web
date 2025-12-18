@@ -41,7 +41,7 @@
                     </x-bouton>
                 </li>
                 <li>
-                    <x-bouton onclick="window.location='{{ route('articles.index') }}'">
+                    <x-bouton onclick="window.location='{{ route('articles.index') }}'" class="{{ request()->routeIs('articles.index') ? 'active-nav' : '' }}">
                         Articles
                     </x-bouton>
                 </li>
@@ -74,20 +74,22 @@
                         ? asset('storage/' . Auth::user()->avatar)
                         : asset('images/no-profile-picture.png');
                 @endphp
-                <img src="{{ $avatarUrl }}"
-                     alt="Avatar"
-                     class="header-avatar"
-                     onclick="window.location='{{ route('profile.show') }}'">
-
-                <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
-            {{ Auth::user()->name }}
-        </span>
+                <a href="{{ route('profile.show') }}" class="user-name" aria-label="Voir mon profil" title="Voir mon profil">
+                    <img src="{{ $avatarUrl }}" alt="Avatar" class="header-avatar">
+                    <span class="user-name-text">{{ Auth::user()->name }}</span>
+                </a>
 
                 <x-bouton
-                        class="signup-btn"
+                        class="signup-btn logout-icon-btn"
                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                        aria-label="Déconnexion"
                 >
-                    Déconnexion
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span class="sr-only">Déconnexion</span>
                 </x-bouton>
 
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
@@ -225,12 +227,46 @@
 
 /* USER */
 .user-name {
-    border: 1px solid var(--white);
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--black);
+    background-color: var(--white);
+    border: none;
     cursor: pointer;
-} 
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    clip-path: polygon(
+        0% 12%, 2% 0%, 5% 8%, 8% 3%, 12% 0%, 15% 10%, 18% 2%, 22% 0%, 25% 8%, 28% 5%,
+        32% 0%, 35% 12%, 38% 3%, 42% 0%, 45% 10%, 48% 5%, 52% 0%, 55% 8%, 58% 3%,
+        62% 0%, 65% 12%, 68% 5%, 72% 0%, 75% 10%, 78% 2%, 82% 0%, 85% 8%, 88% 5%,
+        92% 0%, 95% 12%, 98% 3%, 100% 0%, 100% 100%, 98% 97%, 95% 100%, 92% 92%, 88% 100%,
+        85% 95%, 82% 100%, 78% 90%, 75% 100%, 72% 95%, 68% 100%, 65% 88%, 62% 100%, 58% 92%,
+        55% 100%, 52% 90%, 48% 100%, 45% 95%, 42% 100%, 38% 88%, 35% 100%, 32% 92%, 28% 100%,
+        25% 90%, 22% 100%, 18% 95%, 15% 100%, 12% 88%, 8% 100%, 5% 92%, 2% 100%, 0% 95%
+    );
+    transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+}
+
+.user-name:hover {
+    background-color: var(--red);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+.user-name:focus {
+    outline: none;
+}
+
+.user-name:focus-visible {
+    box-shadow: 0 0 0 3px rgba(162,3,1,0.12);
+}
 
 /* ICON BUTTON */
 .icon-btn {
@@ -248,6 +284,8 @@
     gap: 8px;
     border-radius: 4px;
 }
+
+
 
 .header-right button,
 .header-right .bouton {
@@ -349,6 +387,77 @@
     border-color: var(--white) !important;
 }
 
+/* logout icon styled like header buttons */
+.logout-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 6px !important;
+    background-color: var(--black) !important;
+    color: var(--white) !important;
+    border: 2px solid var(--white) !important;
+    cursor: pointer;
+    position: relative;
+    clip-path: polygon(
+        0% 8%, 0.5% 0%, 1.5% 6%, 2.5% 2%, 3.5% 0%, 4.5% 8%, 5.5% 1%, 6.5% 0%, 7.5% 6%, 8.5% 3%,
+        9.5% 0%, 10.5% 8%, 11.5% 2%, 12.5% 0%, 13.5% 7%, 14.5% 3%, 15.5% 0%, 16.5% 8%, 17.5% 2%,
+        18.5% 0%, 19.5% 6%, 20.5% 3%, 21.5% 0%, 22.5% 8%, 23.5% 1%, 24.5% 0%, 25.5% 7%, 26.5% 3%,
+        27.5% 0%, 28.5% 8%, 29.5% 2%, 30.5% 0%, 31.5% 6%, 32.5% 3%, 33.5% 0%, 34.5% 8%, 35.5% 1%,
+        36.5% 0%, 37.5% 7%, 38.5% 3%, 39.5% 0%, 40.5% 8%, 41.5% 2%, 42.5% 0%, 43.5% 6%, 44.5% 3%,
+        45.5% 0%, 46.5% 8%, 47.5% 1%, 48.5% 0%, 49.5% 7%, 50.5% 3%, 51.5% 0%, 52.5% 8%, 53.5% 2%,
+        54.5% 0%, 55.5% 6%, 56.5% 3%, 57.5% 0%, 58.5% 8%, 59.5% 1%, 60.5% 0%, 61.5% 7%, 62.5% 3%,
+        63.5% 0%, 64.5% 8%, 65.5% 2%, 66.5% 0%, 67.5% 6%, 68.5% 3%, 69.5% 0%, 70.5% 8%, 71.5% 1%,
+        72.5% 0%, 73.5% 7%, 74.5% 3%, 75.5% 0%, 76.5% 8%, 77.5% 2%, 78.5% 0%, 79.5% 6%, 80.5% 3%,
+        81.5% 0%, 82.5% 8%, 83.5% 1%, 84.5% 0%, 85.5% 7%, 86.5% 3%, 87.5% 0%, 88.5% 8%, 89.5% 2%,
+        90.5% 0%, 91.5% 6%, 92.5% 3%, 93.5% 0%, 94.5% 8%, 95.5% 1%, 96.5% 0%, 97.5% 7%, 98.5% 3%,
+        99.5% 0%, 100% 5%, 100% 100%, 99.5% 98%, 98.5% 100%, 97.5% 94%, 96.5% 100%, 95.5% 97%, 94.5% 100%,
+        93.5% 92%, 92.5% 100%, 91.5% 97%, 90.5% 100%, 89.5% 92%, 88.5% 100%, 87.5% 97%, 86.5% 100%, 85.5% 93%,
+        84.5% 100%, 83.5% 97%, 82.5% 100%, 81.5% 92%, 80.5% 100%, 79.5% 97%, 78.5% 100%, 77.5% 92%, 76.5% 100%,
+        75.5% 97%, 74.5% 100%, 73.5% 93%, 72.5% 100%, 71.5% 97%, 70.5% 100%, 69.5% 92%, 68.5% 100%, 67.5% 97%,
+        66.5% 100%, 65.5% 92%, 64.5% 100%, 63.5% 97%, 62.5% 100%, 61.5% 93%, 60.5% 100%, 59.5% 97%, 58.5% 100%,
+        57.5% 92%, 56.5% 100%, 55.5% 97%, 54.5% 100%, 53.5% 92%, 52.5% 100%, 51.5% 97%, 50.5% 100%, 49.5% 93%,
+        48.5% 100%, 47.5% 97%, 46.5% 100%, 45.5% 92%, 44.5% 100%, 43.5% 97%, 42.5% 100%, 41.5% 92%, 40.5% 100%,
+        39.5% 97%, 38.5% 100%, 37.5% 93%, 36.5% 100%, 35.5% 97%, 34.5% 100%, 33.5% 92%, 32.5% 100%, 31.5% 97%,
+        30.5% 100%, 29.5% 92%, 28.5% 100%, 27.5% 97%, 26.5% 100%, 25.5% 93%, 24.5% 100%, 23.5% 97%, 22.5% 100%,
+        21.5% 92%, 20.5% 100%, 19.5% 97%, 18.5% 100%, 17.5% 92%, 16.5% 100%, 15.5% 97%, 14.5% 100%, 13.5% 93%,
+        12.5% 100%, 11.5% 97%, 10.5% 100%, 9.5% 92%, 8.5% 100%, 7.5% 97%, 6.5% 100%, 5.5% 92%, 4.5% 100%,
+        3.5% 97%, 2.5% 100%, 1.5% 93%, 0.5% 100%, 0% 96%
+    );
+    transition: background 0.18s ease, color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+    margin-right: 12px;
+}
+.logout-icon-btn svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    stroke-width: 2;
+}
+.logout-icon-btn:hover {
+    background-color: rgba(255,255,255,0.1) !important;
+    color: var(--white) !important;
+    border-color: var(--white) !important;
+    transform: translateY(-1px);
+}
+.logout-icon-btn:focus {
+    outline: none;
+}
+.logout-icon-btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(162,3,1,0.12);
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* LOGOUT */
 .logout-btn {
     background: none;
@@ -364,13 +473,23 @@
 }
 
 .header-avatar {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     object-fit: cover;
     cursor: pointer;
-    border: 2px solid var(--white);
-    margin-left: 10px;
+    border: 2px solid var(--black);
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.user-name-text {
+    display: inline-block;
+    max-width: 120px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: middle;
 }
 
 </style>
