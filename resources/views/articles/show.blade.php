@@ -547,6 +547,106 @@
     color: #ffffff;
     border-bottom-color: #7f1d1d;
 }
+//* =========================
+   LIKE / DISLIKE – FINAL
+========================= */
+
+.likes-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* bouton commun */
+.like-stat {
+    all: unset;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1.2rem 1rem;
+    border-radius: 10px;
+
+    background: linear-gradient(
+            180deg,
+            rgba(20,20,20,0.95),
+            rgba(5,5,5,0.95)
+    );
+
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+/* glow subtil */
+.like-stat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+            circle at top,
+            rgba(127,29,29,0.25),
+            transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.like-stat:hover::before {
+    opacity: 1;
+}
+
+/* TEXTE – ULTRA LISIBLE */
+.like-stat-value {
+    color: #ffffff;
+    font-size: 1.7rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow:
+            0 0 6px rgba(0,0,0,0.9),
+            0 0 12px rgba(127,29,29,0.7);
+}
+
+.like-stat-label {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(255,255,255,0.85);
+    text-shadow: 0 0 4px rgba(0,0,0,0.9);
+}
+
+/* ===== LIKE POSITIF ===== */
+.like-button-clickable {
+    border-left: 4px solid #7f1d1d;
+}
+
+.like-button-clickable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(127,29,29,0.5);
+}
+
+/* ===== DISLIKE ===== */
+.dislike-button-clickable {
+    border-left: 4px solid #555;
+}
+
+.dislike-button-clickable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* click feedback */
+.like-stat:active {
+    transform: scale(0.96);
+}
+
+
+
+
 
 .audio-player-wrapper {
     background-color: #0b0b0b;
@@ -845,22 +945,25 @@
                     </ul>
                 </div>
 
-                <div class="article-card">
-                    <h3>Likes</h3>
-                    <div class="likes-stats">
-                        <div class="like-stat">
+                <h3>Votre avis</h3>
+                <div class="likes-stats">
+                    <form action="{{ route('articles.like', $article->id) }}" method="POST" style="all: unset; cursor: pointer;">
+                        @csrf
+                        <input type="hidden" name="nature" value="1">
+                        <button type="submit" class="like-stat like-button-clickable" style="width: 100%; text-align: center;">
                             <span class="like-stat-value">{{ $likesPositifs }}</span>
-                            <span class="like-stat-label">Positifs</span>
-                        </div>
-                        <div class="like-stat">
+                            <span class="like-stat-label">Positifs 👍</span>
+                        </button>
+                    </form>
+
+                    <form action="{{ route('articles.like', $article->id) }}" method="POST" style="all: unset; cursor: pointer;">
+                        @csrf
+                        <input type="hidden" name="nature" value="0">
+                        <button type="submit" class="like-stat dislike-button-clickable" style="width: 100%; text-align: center;">
                             <span class="like-stat-value">{{ $likesNegatifs }}</span>
-                            <span class="like-stat-label">Négatifs</span>
-                        </div>
-                        <div class="like-stat">
-                            <span class="like-stat-value">{{ $likesPositifs + $likesNegatifs }}</span>
-                            <span class="like-stat-label">Total</span>
-                        </div>
-                    </div>
+                            <span class="like-stat-label">Négatifs 👎</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
