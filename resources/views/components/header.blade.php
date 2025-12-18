@@ -59,39 +59,37 @@
 
     {{-- Partie droite --}}
     <div class="header-right">
-    @auth
-        <x-bouton onclick="window.location='{{ route('articles.create') }}'">
-            Créer un article
-        </x-bouton>
+        @auth
+            <x-bouton onclick="window.location='{{ route('articles.create') }}'">
+                Créer un article
+            </x-bouton>
 
-        <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
-            {{ Auth::user()->name }}
-        </span>
+            {{-- Avatar de l'utilisateur --}}
+            @php
+                $avatarUrl = (Auth::user()->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists(Auth::user()->avatar))
+                    ? asset('storage/' . Auth::user()->avatar)
+                    : asset('images/no-profile-picture.png');
+            @endphp
+            <img src="{{ $avatarUrl }}"
+                 alt="Avatar"
+                 class="header-avatar"
+                 onclick="window.location='{{ route('profile.show') }}'">
 
-        <x-bouton
-                class="signup-btn"
-                onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
-        >
-            Déconnexion
-        </x-bouton>
+            <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
+                {{ Auth::user()->name }}
+            </span>
 
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
-                    @csrf
-                </form>
-            @else
-                <x-bouton
-                    onclick="window.location='{{ route('register') }}'"
+            <x-bouton
                     class="signup-btn"
-                >
-                    S'inscrire
-                </x-bouton>
-                <x-bouton
-                        onclick="window.location='{{ route('login') }}'"
-                        class="register-btn"
-                >
-                    Me connecter
-                </x-bouton>
-            @endauth
+                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+            >
+                Déconnexion
+            </x-bouton>
+
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+                @csrf
+            </form>
+        @endauth
 
         </div>
     </div>
@@ -345,6 +343,16 @@
 .logout-btn:hover {
     background-color: var(--black);
     color: var(--white);
+}
+
+.header-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid var(--white);
+    margin-left: 10px;
 }
 
 </style>
