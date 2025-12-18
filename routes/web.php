@@ -42,8 +42,11 @@ Route::post('/articles', [ArticleController::class, 'store'])
     ->name('articles.store');
 
 Route::get('/articles/{id}', [ArticleController::class, 'show'])
-    ->whereNumber('id')
-    ->name('articles.show');
+    ->name("articles.show");
+
+Route::get('/articles/rythme/{id}', [ArticleController::class, 'showRythme'])
+    ->name("articles.rythme");
+
 
 
 // --------------------
