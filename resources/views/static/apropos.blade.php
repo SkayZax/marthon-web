@@ -1,5 +1,6 @@
 @extends("layout.app")
 
+@section('title', 'À propos')
 
 @section('contenu')
  <style>
