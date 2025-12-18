@@ -18,7 +18,7 @@
                 <h3>Navigation</h3>
                 <ul>
                     <li><a href="{{ route('accueil') }}">Accueil</a></li>
-                    <li><a href="{{ route('accueil') }}">Article</a></li>
+                    <li><a href="{{ route('articles.index') }}">Articles</a></li>
                     <li><a href="{{ route('contact') }}">Contact</a></li>
                     <li><a href="{{ route('apropos') }}">À propos</a></li>
                 </ul>
