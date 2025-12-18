@@ -427,7 +427,7 @@
             }
 
             .article-create-page .page-scribble-top { top: -6px; transform: rotate(180deg); }
-            .article-create-page .page-scribble-bottom { bottom: -6px; }
+            .article-create-page .page-scribble-bottom { bottom: 0; }
 
             @media (max-width: 600px) {
                 .article-create-page {
