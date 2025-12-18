@@ -4,6 +4,7 @@
 
 @section('contenu')
 <style>
+    
 @font-face {
     font-family: 'Zaza';
     src: url('{{ asset("fonts/ZazaZipGongh-Regular.ttf") }}') format('truetype');
@@ -57,6 +58,7 @@
    padding: 0 2rem;
    position: relative;
    z-index: 1;
+
 }
 
 
@@ -85,17 +87,14 @@
 
 
 .articles-title {
-   color: #ffffff;
+   color: white;
    font-size: 3.5rem;
    font-weight: 900;
    font-family: 'Zaza', sans-serif;
    text-transform: uppercase;
    letter-spacing: 5px;
    margin-bottom: 1.5rem;
-   background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.8) 100%);
-   -webkit-background-clip: text;
-   -webkit-text-fill-color: transparent;
-   background-clip: text;
+   text-shadow: 0 0 20px rgba(127, 29, 29, 0.5), 0 4px 8px rgba(0, 0, 0, 0.8);
 }
 
 
@@ -227,33 +226,9 @@
    border: 1px solid rgba(255,255,255,0.05);
    padding: 1.25rem 1rem;
    text-align: center;
-   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
    position: relative;
    overflow: hidden;
-}
-
-.stat-card::before {
-   content: '';
-   position: absolute;
-   top: 0;
-   left: 0;
-   right: 0;
-   height: 2px;
-   background: linear-gradient(90deg, #7f1d1d, transparent);
-   opacity: 0;
-   transition: opacity 0.4s ease;
-   z-index: 2;
-}
-
-.stat-card:hover {
-   transform: translateY(-4px) scale(1.01);
-   box-shadow: 0 8px 24px rgba(127, 29, 29, 0.2), 0 0 0 1px rgba(255,255,255,0.08);
-   border-color: rgba(255,255,255,0.1);
-}
-
-.stat-card:hover::before {
-   opacity: 1;
 }
 
 .stat-icon {
@@ -305,7 +280,7 @@
             
               <div class="articles-grid">
                   @foreach($topTendances as $index => $article)
-                      <x-article.article-card :article="$article" :imageIndex="min($index + 1, 15)" />
+                      <x-article.article-card :article="$article" :imageIndex="$index" />
                   @endforeach
               </div>
           </div>
@@ -320,7 +295,7 @@
             
               <div class="articles-grid">
                   @foreach($recentArticles as $index => $article)
-                      <x-article.article-card :article="$article" :imageIndex="min($index + 4, 15)" />
+                      <x-article.article-card :article="$article" :imageIndex="$index" />
                   @endforeach
               </div>
           </div>

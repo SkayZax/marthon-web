@@ -6,7 +6,7 @@
             {{-- Colonne 1 : Logo / description --}}
             <div class="footer-section">
                 <a href="{{ route('accueil') }}" class="logo">
-                    <img src="{{ asset('images/LOGO_BLANC.png') }}" alt="Logo">
+                    <img src="{{ asset('images/LOGO_NOIR.png') }}" alt="Logo">
                 </a>
                 <p>
                     Projet étudiant — marathon du web.<br>
@@ -84,6 +84,9 @@
 </footer>
 
 <style>
+    body {
+        background-image: url('{{ asset("images/Grunge Overlay 32.jpg") }}');
+    }
     :root {
     --black: #161616;
     --red: #7f1d1d;
@@ -94,10 +97,10 @@
     background-color: #7f1d1d;
     border-top: 1px solid rgba(255,255,255,0.1);
     padding: 25px 0;
-    margin-top: auto;
     position: relative;
     overflow: visible;
     z-index: 1;
+    margin-top: 8rem;
 }
 
 .site-footer::before {

@@ -66,4 +66,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function likesAccessibilites() {
+        return $this->belongsToMany(Accessibilite::class, 'likes_accessibilites')->withTimestamps();
+    }
 }

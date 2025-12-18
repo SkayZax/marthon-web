@@ -251,14 +251,14 @@
 .article-title {
    font-family: 'Roboto', sans-serif;
    color: #ffffff;
-   font-size: 1.15rem;
+   font-size: 0.85rem;
    font-weight: 700;
    text-transform: uppercase;
-   letter-spacing: 1px;
+   letter-spacing: 0.7px;
    margin: 0 0 1rem 0;
-   line-height: 1.3;
+   line-height: 1.5;
    display: -webkit-box;
-   -webkit-line-clamp: 2;
+   -webkit-line-clamp: 4;
    -webkit-box-orient: vertical;
    overflow: hidden;
    transition: color 0.3s ease;
@@ -325,10 +325,10 @@
    color: rgba(255,255,255,0.9);
    font-weight: 400;
    margin-bottom: 1.25rem;
-   font-size: 0.9rem;
-   line-height: 1.7;
+   font-size: 0.8rem;
+   line-height: 1.6;
    display: -webkit-box;
-   -webkit-line-clamp: 3;
+   -webkit-line-clamp: 4;
    -webkit-box-orient: vertical;
    overflow: hidden;
 }
@@ -388,6 +388,7 @@
    display: flex;
    gap: 0.75rem;
    align-items: center;
+   margin-top: 1.25rem;
 }
 
 
@@ -477,14 +478,22 @@
    <div class="article-spike article-spike-right-bottom"></div>
    <article class="article-card">
    <div class="article-image-wrapper">
-       @if($imageIndex && $imageIndex <= 15)
-           <img src="{{ asset('images/article' . $imageIndex . '.png') }}" alt="{{ $article->titre }}">
-       @elseif($article->image)
-           <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
+
+       @if($article->image)
+           <img
+                   src="{{ Str::startsWith($article->image, ['http://', 'https://']) ? $article->image : asset($article->image) }}"
+                   alt="{{ $article->titre }}"
+           >
+
+
        @else
-           <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Pas d'image</div>
+           <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">
+               Pas d'image
+           </div>
        @endif
+
        <div class="article-image-overlay"></div>
+
        @if($article->en_ligne)
            <div class="article-badge-overlay">
                <span class="article-badge">En ligne</span>
@@ -493,7 +502,7 @@
    </div>
 
 
-   <div class="article-content">
+       <div class="article-content">
        <h2 class="article-title">{{ $article->titre }}</h2>
 
 
@@ -512,11 +521,13 @@
                {{ $article->nb_vues }} vues
            </span>
            <span class="article-meta-item">
-               <svg fill="currentColor" viewBox="0 0 20 20">
-                   <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-               </svg>
-               {{ $article->user->name ?? 'User '.$article->user_id }}
-           </span>
+                <svg fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                </svg>
+                <a href="{{ url('home/'.$article->user_id) }}" class="hover:underline">
+                    {{ $article->user->name ?? 'User '.$article->user_id }}
+                </a>
+            </span>
        </div>
 
 
@@ -527,7 +538,11 @@
            <div class="article-info-grid">
                <div class="article-info-item">
                    <div class="article-info-label">Rythme</div>
-                   <div class="article-info-value">{{ $article->rythme->texte ?? 'N/A' }}</div>
+                   <div class="article-info-value">
+                   <a href="{{ route('articles.index', ['rythme_id' => $article->rythme->id]) }}">
+                       {{ $article->rythme->texte ?? 'N/A' }}
+                   </a>
+                   </div>
                </div>
                <div class="article-info-item">
                    <div class="article-info-label">Accessibilité</div>
