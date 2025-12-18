@@ -87,6 +87,19 @@
             text-shadow: 2px 2px 0px #7f1d1d;
         }
 
+        .like-button-clickable,
+        .dislike-button-clickable {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .like-button-clickable:hover,
+        .dislike-button-clickable:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(127,29,29,0.4);
+            background: rgba(255,255,255,0.1);
+        }
+
         .article-divider {
             width: 150px;
             height: 3px;
@@ -838,6 +851,18 @@
                         </div>
                     @endif
                 </div>
+
+                {{-- Bouton Modifier si l'utilisateur connecté est l'auteur --}}
+                @auth
+                    @if(auth()->id() === $article->user_id)
+                        <div style="margin-top: 1rem;">
+                            <a href="{{ route('articles.edit', $article->id) }}"
+                               style="display: inline-block; padding: 0.5rem 1rem; background: #7f1d1d; color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600;">
+                                Modifier
+                            </a>
+                        </div>
+                    @endif
+                @endauth
             </div>
 
             @if($article->image)
@@ -924,18 +949,23 @@
                     <div class="article-card">
                         <h3>Likes</h3>
                         <div class="likes-stats">
-                            <div class="like-stat">
-                                <span class="like-stat-value">{{ $likesPositifs }}</span>
-                                <span class="like-stat-label">Positifs</span>
-                            </div>
-                            <div class="like-stat">
-                                <span class="like-stat-value">{{ $likesNegatifs }}</span>
-                                <span class="like-stat-label">Négatifs</span>
-                            </div>
-                            <div class="like-stat">
-                                <span class="like-stat-value">{{ $likesPositifs + $likesNegatifs }}</span>
-                                <span class="like-stat-label">Total</span>
-                            </div>
+                            <form action="{{ route('articles.like', $article->id) }}" method="POST" style="all: unset; cursor: pointer;">
+                                @csrf
+                                <input type="hidden" name="nature" value="1">
+                                <button type="submit" class="like-stat like-button-clickable">
+                                    <span class="like-stat-value">{{ $likesPositifs }}</span>
+                                    <span class="like-stat-label">Positifs 👍</span>
+                                </button>
+                            </form>
+
+                            <form action="{{ route('articles.like', $article->id) }}" method="POST" style="all: unset; cursor: pointer;">
+                                @csrf
+                                <input type="hidden" name="nature" value="0">
+                                <button type="submit" class="like-stat dislike-button-clickable">
+                                    <span class="like-stat-value">{{ $likesNegatifs }}</span>
+                                    <span class="like-stat-label">Négatifs 👎</span>
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
