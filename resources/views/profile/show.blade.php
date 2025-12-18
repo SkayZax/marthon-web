@@ -36,7 +36,10 @@
         <div class="section-divider"></div>
         <div class="section-list">
         @forelse($suivis as $suivi)
-            <div class="item">{{ $suivi->name }}</div>
+                <a href="{{ route('home', $suivi->id) }}">
+                    <div class="item">{{ $suivi->name }}</div>
+                </a>
+
         @empty
             <p class="empty">Aucun suivi</p>
         @endforelse

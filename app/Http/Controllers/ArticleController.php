@@ -268,17 +268,6 @@ class ArticleController extends Controller
             'likesNegatifs' => $likesNegatifs,
         ]);
     }
-    public function showRythme( $id)
-    {
-        $articles = Article::where('rythme_id', $id)
-            ->with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
-            ->where('en_ligne', true)
-            ->latest()
-            ->get();
 
-        return view('articles.rythme', [
-            'articles' => $articles
-        ]);
-    }
 
 }
