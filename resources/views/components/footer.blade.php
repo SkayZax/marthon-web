@@ -6,7 +6,7 @@
             {{-- Colonne 1 : Logo / description --}}
             <div class="footer-section">
                 <a href="{{ route('accueil') }}" class="logo">
-                    <img src="{{ asset('images/LOGO_BLANC.png') }}" alt="Logo">
+                    <img src="{{ asset('images/LOGO_NOIR.png') }}" alt="Logo">
                 </a>
                 <p>
                     Projet étudiant — marathon du web.<br>
