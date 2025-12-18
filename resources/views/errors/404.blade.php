@@ -1,5 +1,7 @@
 @extends("layout.app")
 
+@section('title', '404 - Page introuvable')
+
 @section('contenu')
 
 <div class="error-container">

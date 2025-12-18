@@ -1,5 +1,7 @@
 @extends('layout.app')
 
+@section('title', 'Modifier un article')
+
 @section('contenu')
     <h1>Modifier l'article</h1>
 
