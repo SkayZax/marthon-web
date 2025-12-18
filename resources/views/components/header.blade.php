@@ -41,7 +41,7 @@
                     </x-bouton>
                 </li>
                 <li>
-                    <x-bouton onclick="window.location='{{ route('articles.index') }}'">
+                    <x-bouton onclick="window.location='{{ route('articles.index') }}'" class="{{ request()->routeIs('articles.index') ? 'active-nav' : '' }}">
                         Articles
                     </x-bouton>
                 </li>
