@@ -66,6 +66,15 @@ Route::get('/register', function () {
     return view('auth.register');
 })->name("register");
 
+// --------------------
+// PAGES Erreur 404
+// --------------------
+
+Route::fallback(function () {
+    return response()
+        ->view('errors.404', [], 404);
+});
+
 
 // -----------------
 // PAGES USER
