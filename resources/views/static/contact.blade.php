@@ -712,7 +712,7 @@
                 <div class="contact-additional-content">
                     <p>SUIVEZ <strong>LARSEN</strong> SUR NOS RÉSEAUX SOCIAUX POUR RESTER INFORMÉ DES DERNIÈRES ACTUALITÉS ET TENDANCES.</p>
                     <ul style="margin-top: 1rem;">
-                        <li><strong>FACEBOOK:</strong> @LARSENOFFICIAL</li>
+                        <li><strong>YOUTUBE:</strong> @LARSENOFFICIAL</li>
                         <li><strong>TWITTER:</strong> @LARSENNEWS</li>
                         <li><strong>INSTAGRAM:</strong> @LARSEN_OFFICIAL</li>
                     </ul>
