@@ -60,11 +60,15 @@
     {{-- Partie droite --}}
     <div class="header-right">
     @auth
-        <x-bouton onclick="window.location='{{ route('articles.create') }}'">
-            Créer un article
-        </x-bouton>
+            <x-bouton
+                    onclick="window.location='{{ route('articles.create') }}'"
+                    class="register-btn"
+            >
+                Créer un article
+            </x-bouton>
 
-        <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
+
+            <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
             {{ Auth::user()->name }}
         </span>
 
@@ -127,7 +131,7 @@
 
 /* CONTAINER */
 .header-container {
-    max-width: 100%;
+    max-width: 100%
     padding: 0 40px;
     display: flex;
     align-items: center;
