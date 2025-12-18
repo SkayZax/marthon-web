@@ -67,6 +67,9 @@ Route::get('/register', function () {
 // PAGES USER
 // -----------------
 Route::get('/home/{iduser}', [UserController::class, 'show']);
+Route::get('/home', function () {
+    return redirect('/home/' . auth()->id());
+})->middleware('auth');
 
 
 // -----------------
