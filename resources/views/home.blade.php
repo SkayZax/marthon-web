@@ -1,35 +1,107 @@
-@php use App\Models\Article; @endphp
-@extends("layout.app")
-@auth
-    @section('title', 'Utilisateur ' . $user->name)
-@endauth
+@extends('layout.app')
+@section('title', $user->name)
 
 @section('contenu')
-    <h1>La page de {{ $user->name }}</h1>
 
-    <p>Email : {{ $user->email }}</p>
-    <p>Articles publiés : {{ $user->mesArticles->count() }}</p>
+    <div class="articles-container">
+        <div class="articles-wrapper">
 
-    @auth
-        @if(auth()->id() !== $user->id)
-            <form action="{{ route('user.follow', $user->id) }}" method="POST">
-                @csrf
+            {{-- Infos utilisateur --}}
+            <div class="articles-header">
+                <h1 class="articles-title">{{ $user->name }}</h1>
+                @php
+                    use Illuminate\Support\Facades\Storage;
 
-                @if(auth()->user()->suivis->contains($user->id))
-                    <button class="btn btn-secondary">
-                        Ne plus suivre
-                    </button>
-                @else
-                    <button class="btn btn-primary">
-                        Suivre
-                    </button>
-                @endif
-            </form>
-        @endif
-    @endauth
+                    $avatarUrl = ($user->avatar && Storage::disk('public')->exists($user->avatar))
+                        ? asset('storage/' . $user->avatar)
+                        : asset('images/no-profile-picture.png');
+                @endphp
 
-    <p>
-        {{ $user->suivis->count() }} suivis ·
-        {{ $user->suiveurs->count() }} abonnés
-    </p>
+                <img src="{{ $avatarUrl }}"
+                     alt="Avatar de {{ $user->name }}"
+                     style="width:120px;height:120px;border-radius:50%;margin-top:1rem;">
+
+                <div style="margin-top:1rem;">
+                    Followers : {{ $user->suiveurs->count() }} |
+                    Suivi : {{ $user->suivis->count() }}
+                </div>
+
+                @auth
+                    @if(auth()->id() != $user->id)
+                        <form action="{{ route('user.follow', $user->id) }}" method="POST" style="margin-top:1rem;">
+                            @csrf
+                            <button type="submit" class="article-link">
+                                {{ $estSuivi ? 'Se désabonner' : 'Suivre' }}
+                            </button>
+                        </form>
+                    @endif
+                @endauth
+            </div>
+
+            {{-- Articles écrits --}}
+            @if($user->mesArticles->count())
+                <div class="articles-section">
+                    <div class="articles-header">
+                        <h2 class="articles-title">Articles écrits</h2>
+                        <div class="articles-divider"></div>
+                    </div>
+                    <div class="articles-grid">
+                        @foreach($user->mesArticles as $article)
+                            <x-article.article-card :article="$article" />
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            {{-- Articles aimés --}}
+            @if($user->likes->count())
+                <div class="articles-section">
+                    <div class="articles-header">
+                        <h2 class="articles-title">Articles aimés</h2>
+                        <div class="articles-divider"></div>
+                    </div>
+                    <div class="articles-grid">
+                        @foreach($user->likes as $article)
+                            <x-article.article-card :article="$article" />
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            {{-- Rythmes préférés --}}
+            @if($rythmesPref->count())
+                <div class="articles-section">
+                    <div class="articles-header">
+                        <h2 class="articles-title">Rythmes préférés</h2>
+                        <div class="articles-divider"></div>
+                    </div>
+                    <div class="articles-grid">
+                        @foreach($rythmesPref as $rythme)
+                            <div class="stat-card">
+                                <div class="stat-number">{{ $rythme->texte ?? 'N/A' }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            @if($accessibilitesPref->count())
+                <div class="articles-section">
+                    <div class="articles-header">
+                        <h2 class="articles-title">Accessibilités préférées</h2>
+                        <div class="articles-divider"></div>
+                    </div>
+                    <div class="articles-grid">
+                        @foreach($accessibilitesPref as $accessibilite)
+                            <div class="stat-card">
+                                <div class="stat-number">{{ $accessibilite->texte ?? 'N/A' }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+        </div>
+    </div>
+
 @endsection
