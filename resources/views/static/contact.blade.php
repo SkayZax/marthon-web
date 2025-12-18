@@ -137,32 +137,8 @@
     border: 1px solid rgba(255,255,255,0.05);
     padding: 1rem 1.25rem;
     position: relative;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 4px 16px rgba(0,0,0,0.4);
     overflow: hidden;
-}
-
-.contact-info-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #7f1d1d, transparent);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: 2;
-}
-
-.contact-info-card:hover {
-    transform: translateY(-4px) scale(1.01);
-    box-shadow: 0 8px 24px rgba(127, 29, 29, 0.2), 0 0 0 1px rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.1);
-}
-
-.contact-info-card:hover::before {
-    opacity: 1;
 }
 
 .contact-info-header {
@@ -211,12 +187,6 @@
     color: #ffffff;
     text-decoration: none;
     border-bottom: 1px solid rgba(127, 29, 29, 0.5);
-    transition: all 0.3s ease;
-}
-
-.contact-info-value a:hover {
-    color: #7f1d1d;
-    border-bottom-color: #7f1d1d;
 }
 
 .contact-map-section {
@@ -310,32 +280,8 @@
     border: 1px solid rgba(255,255,255,0.05);
     padding: 1rem 1.25rem;
     position: relative;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 4px 16px rgba(0,0,0,0.4);
     overflow: hidden;
-}
-
-.contact-additional-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #7f1d1d, transparent);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: 2;
-}
-
-.contact-additional-card:hover {
-    transform: translateY(-4px) scale(1.01);
-    box-shadow: 0 8px 24px rgba(127, 29, 29, 0.2), 0 0 0 1px rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.1);
-}
-
-.contact-additional-card:hover::before {
-    opacity: 1;
 }
 
 .scotch-element {

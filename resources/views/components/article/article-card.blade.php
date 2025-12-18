@@ -251,14 +251,14 @@
 .article-title {
    font-family: 'Roboto', sans-serif;
    color: #ffffff;
-   font-size: 1.15rem;
+   font-size: 0.85rem;
    font-weight: 700;
    text-transform: uppercase;
-   letter-spacing: 1px;
+   letter-spacing: 0.7px;
    margin: 0 0 1rem 0;
-   line-height: 1.3;
+   line-height: 1.5;
    display: -webkit-box;
-   -webkit-line-clamp: 2;
+   -webkit-line-clamp: 4;
    -webkit-box-orient: vertical;
    overflow: hidden;
    transition: color 0.3s ease;
@@ -325,10 +325,10 @@
    color: rgba(255,255,255,0.9);
    font-weight: 400;
    margin-bottom: 1.25rem;
-   font-size: 0.9rem;
-   line-height: 1.7;
+   font-size: 0.8rem;
+   line-height: 1.6;
    display: -webkit-box;
-   -webkit-line-clamp: 3;
+   -webkit-line-clamp: 4;
    -webkit-box-orient: vertical;
    overflow: hidden;
 }
@@ -388,6 +388,7 @@
    display: flex;
    gap: 0.75rem;
    align-items: center;
+   margin-top: 1.25rem;
 }
 
 

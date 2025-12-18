@@ -226,33 +226,9 @@
    border: 1px solid rgba(255,255,255,0.05);
    padding: 1.25rem 1rem;
    text-align: center;
-   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
    position: relative;
    overflow: hidden;
-}
-
-.stat-card::before {
-   content: '';
-   position: absolute;
-   top: 0;
-   left: 0;
-   right: 0;
-   height: 2px;
-   background: linear-gradient(90deg, #7f1d1d, transparent);
-   opacity: 0;
-   transition: opacity 0.4s ease;
-   z-index: 2;
-}
-
-.stat-card:hover {
-   transform: translateY(-4px) scale(1.01);
-   box-shadow: 0 8px 24px rgba(127, 29, 29, 0.2), 0 0 0 1px rgba(255,255,255,0.08);
-   border-color: rgba(255,255,255,0.1);
-}
-
-.stat-card:hover::before {
-   opacity: 1;
 }
 
 .stat-icon {
