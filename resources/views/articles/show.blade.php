@@ -1,5 +1,7 @@
 @extends('layout.app')
 
+@section('title', 'Tout les articles')
+
 @section('contenu')
 <style>
 @font-face {
