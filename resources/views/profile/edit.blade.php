@@ -45,7 +45,9 @@
             <input type="password" name="password_confirmation" id="password_confirmation">
         </div>
 
-        <button type="submit">Enregistrer</button>
+        <x-bouton type="submit">
+            Enregistrer
+        </x-bouton>
     </form>
 
     <hr>
@@ -65,7 +67,9 @@
                 @error('password')<p style="color:red">{{ $message }}</p>@enderror
             </div>
 
-            <button type="submit" style="background-color:red; color:white;">Supprimer mon compte</button>
+            <x-bouton type="submit" variant="danger">
+                Supprimer mon compte
+            </x-bouton>
         </form>
     </section>
 

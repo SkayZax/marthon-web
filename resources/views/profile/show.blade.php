@@ -39,12 +39,19 @@
                 <form action="{{ route('articles.toggle', $article->id) }}" method="POST" style="display:inline;">
                     @csrf
                     @method('PUT')
-                    <button type="submit" class="btn">
+                    <x-bouton
+                            type="submit"
+                            :variant="$article->en_ligne ? 'secondary' : 'primary'"
+                    >
                         {{ $article->en_ligne ? 'Désactiver' : 'Mettre en ligne' }}
-                    </button>
+                    </x-bouton>
                 </form>
 
-                <a href="{{ route('articles.edit', $article->id) }}">Modifier</a>
+                <a href="{{ route('articles.edit', $article->id) }}">
+                    <x-bouton variant="secondary">
+                        Modifier
+                    </x-bouton>
+                </a>
             </div>
         @empty
             <p>Aucun article en cours</p>
