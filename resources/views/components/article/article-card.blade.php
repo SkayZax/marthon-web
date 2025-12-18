@@ -477,14 +477,14 @@
    <div class="article-spike article-spike-right-bottom"></div>
    <article class="article-card">
    <div class="article-image-wrapper">
-       @if($imageIndex && $imageIndex <= 15)
-           <h1 style="color: red;">{{$imageIndex}}</h1>
-           <img src="{{ asset('images/article' . $imageIndex . '.png') }}" alt="{{ $article->titre }}">
-       @elseif($article->image)
+
+       @if($article->image)
            <img
                    src="{{ Str::startsWith($article->image, ['http://', 'https://']) ? $article->image : asset($article->image) }}"
                    alt="{{ $article->titre }}"
            >
+
+
        @else
            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">
                Pas d'image
