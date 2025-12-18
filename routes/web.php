@@ -66,6 +66,14 @@ Route::get('/register', function () {
     return view('auth.register');
 })->name("register");
 
+// -----------------
+// PAGES USER
+// -----------------
+Route::get('/home/{iduser}', [UserController::class, 'show'])->name('home');
+Route::get('/home', function () {
+    return redirect('/home/' . auth()->id());
+})->middleware('auth');
+
 // --------------------
 // PAGES Erreur 404
 // --------------------
@@ -74,15 +82,6 @@ Route::fallback(function () {
     return response()
         ->view('errors.404', [], 404);
 });
-
-
-// -----------------
-// PAGES USER
-// -----------------
-Route::get('/home/{iduser}', [UserController::class, 'show']);
-Route::get('/home', function () {
-    return redirect('/home/' . auth()->id());
-})->middleware('auth');
 
 
 // -----------------
