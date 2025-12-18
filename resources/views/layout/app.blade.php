@@ -35,5 +35,10 @@
 <style>
     body{
         background-color: #191919ff;
+        overflow-x: hidden;
+    }
+    main {
+        position: relative;
+        z-index: 1;
     }
 </style>
