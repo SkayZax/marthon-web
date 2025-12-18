@@ -1,6 +1,8 @@
 @php use App\Models\Article; @endphp
 @extends("layout.app")
-@section('title', 'Utilisateur ' . $user->name)
+@auth
+    @section('title', 'Utilisateur ' . $user->name)
+@endauth
 
 @section('contenu')
     <h1>La page de {{ $user->name }}</h1>

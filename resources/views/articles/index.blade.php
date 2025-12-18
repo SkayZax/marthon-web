@@ -200,32 +200,72 @@
 </style>
 
 <div class="articles-container">
-  <div class="articles-wrapper">
-      @if(count($articles) > 0)
-          <div class="articles-header">
-              <h1 class="articles-title">ARTICLES</h1>
-              <div class="articles-divider"></div>
-          </div>
-        
-          <div class="articles-grid" id="articles-grid">
-              @foreach($articles as $index => $article)
-                  <x-article.article-card :article="$article" :imageIndex="min($index + 1, 15)" />
-              @endforeach
-          </div>
+    <div class="articles-wrapper">
 
-          @if($totalArticles > 6)
-              <div class="load-more-container">
-                  <button class="load-more-btn" id="load-more-btn" data-offset="6">
-                      VOIR PLUS
-                  </button>
-              </div>
-          @endif
-      @else
-          <div class="articles-empty">
-              Aucun article disponible
-          </div>
-      @endif
-  </div>
+        {{-- Formulaire de recherche et filtres --}}
+        <form method="GET" action="{{ route('articles.index') }}" class="mb-8 flex flex-col md:flex-row gap-4 items-start md:items-end">
+            <div>
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Rechercher un article..."
+                       class="px-4 py-2 rounded-md border border-gray-300">
+            </div>
+
+            <div>
+                <select name="rythme_id" class="px-4 py-2 rounded-md border border-gray-300">
+                    <option value="">Tous les rythmes</option>
+                    @foreach($rythmes as $rythme)
+                        <option value="{{ $rythme->id }}" @selected(request('rythme_id') == $rythme->id)>{{ $rythme->texte }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <select name="accessibilite_id" class="px-4 py-2 rounded-md border border-gray-300">
+                    <option value="">Toutes les accessibilités</option>
+                    @foreach($accessibilites as $accessibilite)
+                        <option value="{{ $accessibilite->id }}" @selected(request('accessibilite_id') == $accessibilite->id)>{{ $accessibilite->texte }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <select name="conclusion_id" class="px-4 py-2 rounded-md border border-gray-300">
+                    <option value="">Toutes les conclusions</option>
+                    @foreach($conclusions as $conclusion)
+                        <option value="{{ $conclusion->id }}" @selected(request('conclusion_id') == $conclusion->id)>{{ $conclusion->texte }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <button type="submit" class="load-more-btn">Filtrer</button>
+            </div>
+        </form>
+
+        @if(count($articles) > 0)
+            <div class="articles-header">
+                <h1 class="articles-title">ARTICLES</h1>
+                <div class="articles-divider"></div>
+            </div>
+
+            <div class="articles-grid" id="articles-grid">
+                @foreach($articles as $index => $article)
+                    <x-article.article-card :article="$article" :imageIndex="min($index + 1, 15)" />
+                @endforeach
+            </div>
+
+            @if($totalArticles > count($articles))
+                <div class="load-more-container">
+                    <button class="load-more-btn" id="load-more-btn" data-offset="{{ count($articles) }}">
+                        VOIR PLUS
+                    </button>
+                </div>
+            @endif
+        @else
+            <div class="articles-empty">
+                Aucun article disponible
+            </div>
+        @endif
+    </div>
 </div>
 
 <script>

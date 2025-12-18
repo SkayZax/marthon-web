@@ -9,10 +9,18 @@ class UserController extends Controller
 {
     public function show($iduser)
     {
-        // Récupère l'utilisateur ou renvoie une 404 si non trouvé
-        $user = User::findOrFail($iduser);
+        $user = User::find($iduser);
 
-        // Passe la variable $user à la vue
+        // Si l'utilisateur n'existe pas, redirige vers l'utilisateur connecté
+        if (!$user && auth()->check()) {
+            return redirect()->route('home', ['iduser' => auth()->id()]);
+        }
+
+        // Si pas d'utilisateur connecté non plus, renvoie 404
+        if (!$user) {
+            abort(404);
+        }
+
         return view('home', compact('user'));
     }
 }

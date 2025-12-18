@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 
@@ -20,6 +21,9 @@ Route::middleware('auth')->group(function () {
 // --------------
 // PAGES ARTICLES
 // --------------
+
+Route::get('/articles', [ArticleController::class, 'articles'])->name('articles.index');
+Route::get('/articles/load-more', [ArticleController::class, 'loadMore'])->name('articles.load-more');
 
 Route::get('/articles/create', [ArticleController::class, 'create'])
     ->middleware('auth')
@@ -62,14 +66,22 @@ Route::get('/register', function () {
     return view('auth.register');
 })->name("register");
 
-
 // -----------------
 // PAGES USER
 // -----------------
-Route::get('/home/{iduser}', [UserController::class, 'show']);
+Route::get('/home/{iduser}', [UserController::class, 'show'])->name('home');
 Route::get('/home', function () {
     return redirect('/home/' . auth()->id());
 })->middleware('auth');
+
+// --------------------
+// PAGES Erreur 404
+// --------------------
+
+Route::fallback(function () {
+    return response()
+        ->view('errors.404', [], 404);
+});
 
 
 // -----------------
@@ -77,7 +89,7 @@ Route::get('/home', function () {
 // -----------------
 
 // Page de l'accueil
-Route::get('/', [ArticleController::class, 'index'])->name('accueil');
+Route::get('/', [WelcomeController::class, 'index'])->name('accueil');
 
 // Page de contact
 Route::get('/contact', function () {
