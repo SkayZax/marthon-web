@@ -91,7 +91,7 @@ class ArticleController extends Controller
     public function loadMore(Request $request)
     {
         $offset = $request->input('offset', 6);
-        $limit = 3;
+        $limit = 6;
         
         $articles = Article::with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
             ->where('en_ligne', true)
