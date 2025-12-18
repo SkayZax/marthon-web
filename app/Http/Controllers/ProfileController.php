@@ -19,7 +19,12 @@ class ProfileController extends Controller
 
         $user->load([
             'suivis',
-            'likes',
+            'likes' => function ($query) {
+                // Articles en cours de rédaction
+                $query->where('en_ligne', true);
+
+            },
+
             'mesArticles' => function ($query) {
                 // Articles en cours de rédaction
                 $query->where('en_ligne', false);
