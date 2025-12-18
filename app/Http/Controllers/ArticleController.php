@@ -280,5 +280,17 @@ class ArticleController extends Controller
             'articles' => $articles
         ]);
     }
+    public function handleLike(Request $request, $id)
+    {
+        $article = Article::findOrFail($id);
+        $userId = auth()->id();
+        $nature = $request->input('nature'); //
+
+        $article->likes()->syncWithoutDetaching([
+            $userId => ['nature' => $nature]
+        ]);
+
+        return back()->with('status', 'Votre avis a été mis à jour !');
+    }
 
 }

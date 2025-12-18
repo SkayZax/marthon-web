@@ -51,7 +51,7 @@ Route::get('/articles/{id}', [ArticleController::class, 'show'])
 
 Route::get('/articles/rythme/{id}', [ArticleController::class, 'showRythme'])
     ->name("articles.rythme");
-
+Route::post('/articles/{id}/like', [ArticleController::class, 'handleLike'])->name('articles.like');
 
 
 // --------------------
