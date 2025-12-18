@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('title', $article->titre)
+@section('title', 'Tout les articles')
 
 @section('contenu')
     <style>
@@ -354,7 +354,7 @@
             background-color: #0b0b0b;
             border-radius: 16px;
             border: 1px solid rgba(255,255,255,0.05);
-            padding: 2rem;
+            padding: 1.5rem;
             position: relative;
             box-shadow: 0 8px 32px rgba(0,0,0,0.4);
             margin-bottom: 3rem;
@@ -376,7 +376,7 @@
             font-family: 'Roboto', sans-serif;
             font-size: 1.2rem;
             margin-top: 0;
-            margin-bottom: 2rem;
+            margin-bottom: 1.25rem;
             color: #ffffff;
             border-bottom: 2px solid rgba(127, 29, 29, 0.3);
             padding-bottom: 0.5rem;
@@ -397,64 +397,6 @@
             box-shadow: 0 0 10px rgba(127, 29, 29, 0.8);
         }
 
-        /* --- STYLES DU FORMULAIRE (NOUVEAU) --- */
-        .comment-form-container {
-            margin-bottom: 2rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .comment-textarea {
-            width: 100%;
-            background-color: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-left: 3px solid #7f1d1d;
-            color: #ffffff;
-            padding: 1rem;
-            border-radius: 8px;
-            font-family: 'Roboto', sans-serif;
-            min-height: 100px;
-            resize: vertical;
-            margin-bottom: 1rem;
-        }
-
-        .comment-textarea:focus {
-            outline: none;
-            background-color: rgba(255,255,255,0.05);
-            border-color: rgba(255,255,255,0.2);
-        }
-
-        .btn-submit-comment {
-            background-color: #7f1d1d;
-            color: white;
-            padding: 0.8rem 2rem;
-            border: none;
-            border-radius: 8px;
-            font-family: 'Roboto', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-submit-comment:hover {
-            background-color: #9a2525;
-            transform: translateY(-2px);
-        }
-
-        .login-alert {
-            background: rgba(255,255,255,0.03);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px dashed rgba(255,255,255,0.1);
-            text-align: center;
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 2rem;
-        }
-
-        .login-alert a { color: #7f1d1d; font-weight: bold; text-decoration: none; }
-        .alert-success { background: rgba(16, 185, 129, 0.1); color: #34d399; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px; }
         .comment-list {
             list-style: none;
             padding: 0;
@@ -464,8 +406,8 @@
         .comment-item {
             background: rgba(255,255,255,0.03);
             border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.9rem;
             border-left: 2px solid #7f1d1d;
             transition: all 0.3s ease;
         }
@@ -499,7 +441,7 @@
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
-            margin-top: 2rem;
+            margin-top: 1rem;
             width: 100%;
         }
 
@@ -530,16 +472,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             flex-wrap: wrap;
             gap: 0.5rem;
-
         }
 
         .comment-author {
             color: #7f1d1d;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             font-family: 'Roboto', sans-serif;
         }
 
@@ -551,7 +492,7 @@
 
         .comment-content {
             color: rgba(255,255,255,0.9);
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             line-height: 1.6;
             font-family: 'Roboto', sans-serif;
         }
@@ -791,6 +732,82 @@
                 grid-template-columns: 1fr;
             }
         }
+
+
+        /* --- NOUVEAU STYLE FORMULAIRE COMMENTAIRE --- */
+        .comment-form-container {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .comment-textarea {
+            width: 100%;
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #ffffff;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Roboto', sans-serif;
+            min-height: 100px;
+            resize: vertical;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .comment-textarea:focus {
+            outline: none;
+            border-color: #7f1d1d;
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        .btn-comment-submit {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: var(--white);
+            color: var(--black);
+            border: none;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            /* Le clip-path style profil */
+            clip-path: polygon(
+                    0% 12%, 2% 0%, 5% 8%, 8% 3%, 12% 0%, 15% 10%, 18% 2%, 22% 0%, 25% 8%, 28% 5%,
+                    32% 0%, 35% 12%, 38% 3%, 42% 0%, 45% 10%, 48% 5%, 52% 0%, 55% 8%, 58% 3%,
+                    62% 0%, 65% 12%, 68% 5%, 72% 0%, 75% 10%, 78% 2%, 82% 0%, 85% 8%, 88% 5%,
+                    92% 0%, 95% 12%, 98% 3%, 100% 0%, 100% 100%, 98% 97%, 95% 100%, 92% 92%, 88% 100%,
+                    85% 95%, 82% 100%, 78% 90%, 75% 100%, 72% 95%, 68% 100%, 65% 88%, 62% 100%, 58% 92%,
+                    55% 100%, 52% 90%, 48% 100%, 45% 95%, 42% 100%, 38% 88%, 35% 100%, 32% 92%, 28% 100%,
+                    25% 90%, 22% 100%, 18% 95%, 15% 100%, 12% 88%, 8% 100%, 5% 92%, 2% 100%, 0% 95%
+            );
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-comment-submit:hover {
+            background-color: #7f1d1d;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .login-needed-msg {
+            background: rgba(255,255,255,0.02);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px dashed rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2rem;
+        }
+
+        .login-needed-msg a {
+            color: #7f1d1d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
     </style>
 
     <div class="article-show-wrapper">
@@ -925,45 +942,38 @@
             <div class="comments-section">
                 <h2>Commentaires</h2>
 
-                {{-- Message de succès --}}
+
                 @if(session('success'))
-                    <div class="alert-success">
+
                         {{ session('success') }}
-                    </div>
+
                 @endif
 
-                {{-- FORMULAIRE --}}
                 @auth
                     <div class="comment-form-container">
                         <form action="{{ route('articles.avis.store', $article->id) }}" method="POST">
                             @csrf
-
-                            <div class="comment-form-group">
-                            <textarea
-                                    name="contenu"
-                                    class="comment-textarea"
-                                    placeholder="Partagez votre avis sur cet article..."
-                                    required
-                            ></textarea>
-                                @error('contenu')
-                                <span style="color: #ef4444; font-size: 0.8rem; margin-top: 0.5rem; display: block;">
-                                    {{ $message }}
-                                </span>
-                                @enderror
+                            <div class="form-group">
+                    <textarea
+                            name="contenu"
+                            class="comment-textarea"
+                            placeholder="Rédiger un avis sur cet article..."
+                            required></textarea>
                             </div>
 
-                            <button type="submit" class="btn-submit-comment">
-                                Publier
-                            </button>
+                            @error('contenu')
+                            <p style="color: #7f1d1d; font-size: 0.8rem; margin-bottom: 1rem;">{{ $message }}</p>
+                            @enderror
+
+                            <button type="submit" class="btn-comment-submit">Publier l'avis</button>
                         </form>
                     </div>
                 @else
-                    <div class="login-alert">
-                        Vous devez être <a href="{{ route('login') }}">connecté</a> pour laisser un commentaire.
+                    <div class="login-needed-msg">
+                        Vous devez être <a href="{{ route('login') }}">connecté</a> pour laisser un avis.
                     </div>
                 @endauth
 
-                {{-- LISTE DES COMMENTAIRES --}}
                 @if($article->avis->isEmpty())
                     <p class="no-comments">Aucun commentaire pour le moment.</p>
                 @else
@@ -985,12 +995,6 @@
                     @endif
                 @endif
             </div>
-
-            <div class="back-link">
-                <a href="{{ route('accueil') }}">Retour à l'accueil</a>
-            </div>
-        </div>
-    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
