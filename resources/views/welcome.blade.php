@@ -302,7 +302,7 @@
             
               <div class="articles-grid">
                   @foreach($topTendances as $index => $article)
-                      <x-article.article-card :article="$article" :imageIndex="min($index + 1, 15)" />
+                      <x-article.article-card :article="$article" :imageIndex="$index" />
                   @endforeach
               </div>
           </div>
@@ -317,7 +317,7 @@
             
               <div class="articles-grid">
                   @foreach($recentArticles as $index => $article)
-                      <x-article.article-card :article="$article" :imageIndex="min($index + 4, 15)" />
+                      <x-article.article-card :article="$article" :imageIndex="$index" />
                   @endforeach
               </div>
           </div>
