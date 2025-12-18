@@ -819,7 +819,9 @@
                 <div class="article-meta">
                     <div class="article-meta-item">
                         <strong>Auteur :</strong>
-                        <span>{{ $article->editeur->name ?? ('User ' . $article->user_id) }}</span>
+                        <a href="{{ route('home', ['iduser' => $article->editeur->id ?? $article->user_id]) }}">
+                            {{ $article->editeur->name ?? ('User ' . $article->user_id) }}
+                        </a>
                     </div>
                     <div class="article-meta-item">
                         <strong>Date :</strong>
@@ -981,7 +983,9 @@
                         @foreach($article->avis as $index => $avis)
                             <li class="comment-item {{ $index >= 3 ? 'hidden' : '' }}" data-index="{{ $index }}">
                                 <div class="comment-header">
-                                    <span class="comment-author">{{ $avis->user->name ?? ('User ' . $avis->user_id) }}</span>
+                                    <a class="comment-author" href="{{ route('home', ['iduser' => $avis->user->id ?? $avis->user_id]) }}">
+                                        {{ $avis->user->name ?? ('User ' . $avis->user_id) }}
+                                    </a>
                                     <span class="comment-date">{{ $avis->created_at?->format('d/m/Y H:i') }}</span>
                                 </div>
                                 <p class="comment-content">{{ $avis->contenu }}</p>
