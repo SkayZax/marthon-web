@@ -4,6 +4,7 @@
 
 @section('contenu')
 <style>
+    
 @font-face {
     font-family: 'Zaza';
     src: url('{{ asset("fonts/ZazaZipGongh-Regular.ttf") }}') format('truetype');

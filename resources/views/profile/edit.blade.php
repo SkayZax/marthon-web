@@ -162,7 +162,7 @@ body {
 }
 
 .page-scribble-top { top: -6px; transform: rotate(180deg); }
-.page-scribble-bottom { bottom: -6px; }
+.page-scribble-bottom { bottom: 0; }
 
 .edit-title {
     font-family: 'Zaza', sans-serif;

@@ -48,28 +48,24 @@
         <div class="section-divider"></div>
         <div class="section-list">
         @forelse($articlesEnCours as $article)
-            <div style="margin-bottom: 10px;">
-                <strong>{{ $article->titre }}</strong>
-                <small>
-                    ({{ $article->en_ligne ? 'en ligne' : 'brouillon' }})
-                </small>
+            <div class="draft-card-wrap">
+                <x-article.article-card :article="$article" :imageIndex="min($loop->iteration, 15)" />
 
-                <form action="{{ route('articles.toggle', $article->id) }}" method="POST" style="display:inline;">
-                    @csrf
-                    @method('PUT')
-                    <x-bouton
-                            type="submit"
-                            :variant="$article->en_ligne ? 'secondary' : 'primary'"
-                    >
-                        {{ $article->en_ligne ? 'Désactiver' : 'Mettre en ligne' }}
-                    </x-bouton>
-                </form>
+                <div class="draft-card-actions">
+                    <form action="{{ route('articles.toggle', $article->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('PUT')
+                        <button type="submit" class="btn {{ $article->en_ligne ? 'btn-secondary' : 'btn-primary' }}">
+                            {{ $article->en_ligne ? 'Désactiver' : 'Mettre en ligne' }}
+                        </button>
+                    </form>
 
-                <a href="{{ route('articles.edit', $article->id) }}">
-                    <x-bouton variant="secondary">
+                    <a href="{{ route('articles.edit', $article->id) }}" class="btn btn-secondary">
                         Modifier
-                    </x-bouton>
-                </a>
+                    </a>
+
+                    <a href="{{ route('articles.show', $article->id) }}" class="btn btn-secondary">Voir</a>
+                </div>
             </div>
         @empty
             <p class="empty">Aucun article en cours</p>
@@ -156,7 +152,7 @@ body {
 }
 
 .page-scribble-top { top: -6px; transform: rotate(180deg); }
-.page-scribble-bottom { bottom: -6px; }
+.page-scribble-bottom { bottom: 0; }
 .profile-page .profile-title {
     font-size: 3.5rem;
     margin-bottom: 1rem;
@@ -237,19 +233,107 @@ body {
 .profile-page .btn:hover {
     background-color: var(--red);
     color: var(--white);
-} 
+}
+
+/* button variants */
+.profile-page .btn.btn-primary {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+.profile-page .btn.btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.profile-page .btn.btn-secondary:hover {
+    background-color: var(--red);
+    color: var(--white);
+}
+
+/* small spacing between inline buttons */
+.profile-page .section-list .item .btn { margin-right: 8px; }
 .profile-page .section-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 8px;
-    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    align-items: stretch;
 } 
 .profile-page .section-list .item {
     width: 100%;
     max-width: 620px;
     text-align: center;
 }
+
+/* Draft item full display (legacy) */
+.profile-page .drafts .section-list .draft-item {
+    background: rgba(255,255,255,0.03);
+    padding: 14px 16px;
+    border-radius: 8px;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* New: use article card for drafts and add actions row */
+.profile-page .draft-card-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.profile-page .draft-card-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.profile-page .draft-title {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.profile-page .draft-meta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-page .draft-status {
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+.profile-page .draft-status.brouillon { background: rgba(255,255,255,0.02); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.04); }
+.profile-page .draft-status.online { background: rgba(162,3,1,0.12); color: var(--white); border: 1px solid rgba(162,3,1,0.18); }
+
+.profile-page .draft-resume {
+    margin: 8px 0;
+    color: rgba(255,255,255,0.95);
+    font-weight: 600;
+}
+
+.profile-page .draft-texte {
+    color: rgba(255,255,255,0.92);
+    margin-top: 8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.profile-page .draft-actions .btn { margin-left: 8px; }
+.profile-page .section-list .item .btn { margin-right: 8px; }
 
 .profile-page .articles-divider {
     width: 100px;
