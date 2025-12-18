@@ -527,7 +527,11 @@
            <div class="article-info-grid">
                <div class="article-info-item">
                    <div class="article-info-label">Rythme</div>
-                   <div class="article-info-value">{{ $article->rythme->texte ?? 'N/A' }}</div>
+                   <div class="article-info-value">
+                   <a href="{{ route('articles.index', ['rythme_id' => $article->rythme->id]) }}">
+                       {{ $article->rythme->texte ?? 'N/A' }}
+                   </a>
+                   </div>
                </div>
                <div class="article-info-item">
                    <div class="article-info-label">Accessibilité</div>
