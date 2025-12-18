@@ -58,6 +58,7 @@
    padding: 0 2rem;
    position: relative;
    z-index: 1;
+
 }
 
 
@@ -86,7 +87,7 @@
 
 
 .articles-title {
-   color: #7f1d1d;
+   color: white;
    font-size: 3.5rem;
    font-weight: 900;
    font-family: 'Zaza', sans-serif;
