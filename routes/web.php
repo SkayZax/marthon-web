@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 
@@ -77,7 +78,7 @@ Route::get('/home', function () {
 // -----------------
 
 // Page de l'accueil
-Route::get('/', [ArticleController::class, 'index'])->name('accueil');
+Route::get('/', [WelcomeController::class, 'index'])->name('accueil');
 
 // Page de contact
 Route::get('/contact', function () {
