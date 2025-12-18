@@ -427,6 +427,15 @@
         <div class="apropos-quote-author">— LARSEN_</div>
     </div>
 
+    <!-- Photo de l'équipe en grand -->
+    <div class="apropos-team-image" style="margin: 4rem 0; text-align: center;">
+        <div style="display: inline-block; border-radius: 16px; overflow: hidden; max-width: 800px; width: 100%; box-shadow: 0 16px 48px rgba(127, 29, 29, 0.3);">
+            <img src="{{ asset('images/photo_equipe_larsen.png') }}"
+                 alt="Équipe Larsen_"
+                 style="width: 100%; height: auto; object-fit: cover; filter: grayscale(30%) contrast(1.1) brightness(0.9); transition: all 0.4s ease;">
+        </div>
+    </div>
+
     <div class="apropos-image-section">
         <div class="apropos-image-card">
             <img src="{{ asset('images/article1.png') }}" alt="Grunge">
