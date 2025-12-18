@@ -59,47 +59,56 @@
         </nav>
 
     {{-- Partie droite --}}
-    <div class="header-right">
-    @auth
-            <x-bouton
-                    onclick="window.location='{{ route('articles.create') }}'"
-                    class="register-btn"
-            >
-                Créer un article
-            </x-bouton>
+        <div class="header-right">
+            @auth
+                {{-- Utilisateur connecté --}}
+                <x-bouton
+                        onclick="window.location='{{ route('articles.create') }}'"
+                        class="register-btn"
+                >
+                    Créer un article
+                </x-bouton>
 
-            {{-- Avatar de l'utilisateur --}}
-            @php
-                $avatarUrl = (Auth::user()->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists(Auth::user()->avatar))
-                    ? asset('storage/' . Auth::user()->avatar)
-                    : asset('images/no-profile-picture.png');
-            @endphp
-            <img src="{{ $avatarUrl }}"
-                 alt="Avatar"
-                 class="header-avatar"
-                 onclick="window.location='{{ route('profile.show') }}'">
+                @php
+                    $avatarUrl = (Auth::user()->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists(Auth::user()->avatar))
+                        ? asset('storage/' . Auth::user()->avatar)
+                        : asset('images/no-profile-picture.png');
+                @endphp
+                <img src="{{ $avatarUrl }}"
+                     alt="Avatar"
+                     class="header-avatar"
+                     onclick="window.location='{{ route('profile.show') }}'">
 
-
-            <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
+                <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
             {{ Auth::user()->name }}
         </span>
 
-            <span class="user-name" onclick="window.location='{{ route('profile.show') }}'">
-                {{ Auth::user()->name }}
-            </span>
+                <x-bouton
+                        class="signup-btn"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                >
+                    Déconnexion
+                </x-bouton>
 
-            <x-bouton
-                    class="signup-btn"
-                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
-            >
-                Déconnexion
-            </x-bouton>
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+                    @csrf
+                </form>
+            @else
+                {{-- Utilisateur non connecté --}}
+                <x-bouton
+                        onclick="window.location='{{ route('login') }}'"
+                        class="signup-btn"
+                >
+                    Connexion
+                </x-bouton>
 
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
-                @csrf
-            </form>
-        @endauth
-
+                <x-bouton
+                        onclick="window.location='{{ route('register') }}'"
+                        class="register-btn"
+                >
+                    Inscription
+                </x-bouton>
+            @endauth
         </div>
     </div>
 </header>

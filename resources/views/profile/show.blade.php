@@ -8,6 +8,20 @@
 
     {{-- Infos utilisateur --}}
     <section>
+        @php
+            use Illuminate\Support\Facades\Auth;
+
+            $avatarUrl = (Auth::user()->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists(Auth::user()->avatar))
+                ? asset('storage/' . Auth::user()->avatar)
+                : asset('images/no-profile-picture.png');
+        @endphp
+
+        <section>
+            <h2>Avatar</h2>
+            <img src="{{ $avatarUrl }}"
+                 alt="Avatar de {{ $user->name }}"
+                 style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid #161616;">
+        </section>
         <h2>{{ $user->name }}</h2>
         <p>Email : {{ $user->email }}</p>
 
