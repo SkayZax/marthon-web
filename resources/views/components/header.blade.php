@@ -41,7 +41,7 @@
                     </x-bouton>
                 </li>
                 <li>
-                    <x-bouton onclick="window.location='{{ route('accueil') }}'">
+                    <x-bouton onclick="window.location='{{ route('articles.index') }}'">
                         Articles
                     </x-bouton>
                 </li>

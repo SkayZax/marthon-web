@@ -44,19 +44,47 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function articles()
+    public function articles(Request $request)
     {
-        $articles = Article::with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
-            ->where('en_ligne', true)
-            ->orderByDesc('nb_vues')
-            ->take(6)
-            ->get();
-        
-        $totalArticles = Article::where('en_ligne', true)->count();
-        
+        $query = Article::with(['editeur', 'rythme', 'accessibilite', 'conclusion'])
+            ->where('en_ligne', true);
+
+        // Filtrage par recherche
+        if ($request->filled('search')) {
+            $query->where('titre', 'like', '%' . $request->search . '%')
+                ->orWhere('texte', 'like', '%' . $request->search . '%');
+        }
+
+        // Filtrage par rythme
+        if ($request->filled('rythme_id')) {
+            $query->where('rythme_id', $request->rythme_id);
+        }
+
+        // Filtrage par accessibilité
+        if ($request->filled('accessibilite_id')) {
+            $query->where('accessibilite_id', $request->accessibilite_id);
+        }
+
+        // Filtrage par conclusion
+        if ($request->filled('conclusion_id')) {
+            $query->where('conclusion_id', $request->conclusion_id);
+        }
+
+        // Pagination ou limite
+        $articles = $query->orderByDesc('nb_vues')->take(6)->get();
+        $totalArticles = $query->count();
+
+        // On récupère les options pour les filtres
+        $rythmes = Rythme::orderBy('texte')->get();
+        $accessibilites = Accessibilite::orderBy('texte')->get();
+        $conclusions = Conclusion::orderBy('texte')->get();
+
         return view('articles.index', [
             'articles' => $articles,
-            'totalArticles' => $totalArticles
+            'totalArticles' => $totalArticles,
+            'rythmes' => $rythmes,
+            'accessibilites' => $accessibilites,
+            'conclusions' => $conclusions
         ]);
     }
 

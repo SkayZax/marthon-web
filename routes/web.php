@@ -22,6 +22,9 @@ Route::middleware('auth')->group(function () {
 // PAGES ARTICLES
 // --------------
 
+Route::get('/articles', [ArticleController::class, 'articles'])->name('articles.index');
+Route::get('/articles/load-more', [ArticleController::class, 'loadMore'])->name('articles.load-more');
+
 Route::get('/articles/create', [ArticleController::class, 'create'])
     ->middleware('auth')
     ->name('articles.create');
