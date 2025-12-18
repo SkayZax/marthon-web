@@ -1,6 +1,6 @@
 @extends("layout.app")
 
-@section('title', 'Se connecter')
+@section('title',"S'inscrire")
 
 @section('contenu')
 <style>
